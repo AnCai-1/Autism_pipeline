@@ -188,6 +188,68 @@ reports the selected clusters and their estimated speech durations. Accuracy
 fields are blank. The paired match uses the piezo's longest-duration cluster
 as the target cue; agreement between microphones is not accuracy.
 
+### Run the participant study on a Windows GPU
+
+From the repository folder on the lab computer, use PowerShell and Python 3.11.
+The setup checks CUDA by allocating a tensor. The first run downloads pyannote
+Community-1 from Hugging Face and CAM++ from ModelScope. The Hugging Face
+account must have accepted the Community-1 access terms.
+
+```powershell
+$gpuEnv = Join-Path $env:LOCALAPPDATA "pyannote-gpu"
+if (!(Test-Path "$gpuEnv\Scripts\python.exe")) { py -3.11 -m venv $gpuEnv }
+$py = Join-Path $gpuEnv "Scripts\python.exe"
+& $py scripts/setup_study_gpu.py
+& "$gpuEnv\Scripts\hf.exe" auth login
+```
+
+Set the root to the locally synced study folder containing the participant
+directories. Choose an output folder on the lab disk and keep the same path
+when resuming. The inventory counts only source WAVs directly inside
+`PA<number>/Audio`. For the supplied study inventory this gives 221 recordings
+across 18 participants. Seven additional WAVs are processed PA10 copies.
+
+```powershell
+$data = 'D:\StudyData'
+$out = 'D:\StudyResults\gating'
+& $py scripts/run_study_gating.py inventory --data-root "$data"
+& $py scripts/run_study_gating.py run --data-root "$data" --out "$out"
+& $py scripts/run_study_gating.py evaluate --data-root "$data" --out "$out"
+```
+
+The run uses Community-1 on CUDA at batch size 1, WebRTC VAD, CAM++ cluster
+selection, and an auxiliary Resemblyzer target timeline. Enrollment uses
+the identical waveform opening across a participant's recordings. The target
+duration includes the opening. Gate features measure the natural conversation
+after that opening. For unprefixed recordings with a known target-only
+enrollment WAV, put it in a separate folder under the participant ID
+(e.g. `PA2.wav`) and add `--enrollments "D:\Enrollment"` to `run`.
+An enrolled participant with this override uses the entire recording as natural
+conversation. Participants without an override still use their shared opening.
+
+The runner calculates the three risk distributions locally from the first
+11 PA1 and 10 PA3 recordings in filename order, using audio alone. This
+repeats the pilot calibration on the lab predictions. All participants then
+share one ranking. The two retention budgets keep the lowest-risk 80% and
+60% of recordings with all three measurements, rounded up. Enrollment
+failures, unavailable target clusters, and incomplete gate scores appear
+with their status and receive neither retention flag. Rerunning the same
+command reuses completed diarization and predictions for matching audio and
+enrollment. The lab implementation uses the pilot's WebRTC support,
+plausible-cluster duration gap, and auxiliary-model duration gap. Reproducing
+the teammate's different maximum-risk cutoff would require their additional
+model outputs and frozen normalization parameters.
+
+`recordings.csv` lists participant, predicted target seconds, gate
+measurements, rank, and retention flags. `decisions.json` contains the frozen
+decisions and full target intervals. The optional evaluation reads timing
+CSVs only from each participant's `new_label` folder and records missing,
+ambiguous, or unsupported references in `evaluated_recordings.csv`.
+`comparison.csv` compares ungated, 80%, and 60% retention for the pooled
+study and for each participant using mean F1, speaking-time MAE (seconds),
+and duration accuracy (100 times the shorter duration divided by the longer
+duration). Always check the retained and scored counts.
+
 ### Reliability Gates
 
 `ams gate` checks an estimated target-speaker timeline from audio-only model
