@@ -25,6 +25,7 @@ def score_main_timeline(ref: List[Range], hyp: List[Range], *, audio_duration_se
     out: Dict[str, float | None] = {
         "ref_main_sec": ref_total,
         "hyp_main_sec": hyp_total,
+        "duration_accuracy_pct": 100.0 * min(ref_total, hyp_total) / max(ref_total, hyp_total) if max(ref_total, hyp_total) > 0 else None,
         "overlap_sec": overlap,
         "missed_main_sec": missed,
         "false_alarm_main_sec": false_alarm,

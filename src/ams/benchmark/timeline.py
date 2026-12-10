@@ -85,8 +85,11 @@ def parse_main_timeline_csv(path: Path) -> ReferenceTimeline:
     reader = csv.DictReader(text.splitlines())
     fields = set(reader.fieldnames or [])
 
-    if {"start_sec", "end_sec"}.issubset(fields):
-        ranges = [(float(row["start_sec"]), float(row["end_sec"])) for row in reader]
+    normalized = {name.lower(): name for name in reader.fieldnames or []}
+    if {"start_sec", "end_sec"}.issubset(normalized):
+        start_field = normalized["start_sec"]
+        end_field = normalized["end_sec"]
+        ranges = [(float(row[start_field]), float(row[end_field])) for row in reader]
         return ReferenceTimeline(merge_ranges(ranges), source="start_end_csv", fps=0.0)
 
     if "Source In" not in fields:

@@ -6,6 +6,7 @@ from typing import List, Optional
 
 import typer
 
+from ams.app.gate_cli import app as gate_app
 from ams.config.schema import load_resolved_config
 from ams.stages.stage_a_audio_prep import run_stage_a
 from ams.stages.stage_b_speech_detect import run_stage_b
@@ -14,6 +15,7 @@ from ams.stages.stage_d_classify import run_stage_d
 from ams.stages.stage_e_finalize import run_stage_e
 
 app = typer.Typer(add_completion=False, help="Audio MAIN Speaker (AMS) pipeline.")
+app.add_typer(gate_app, name="gate")
 
 
 def _cfg(preset: Optional[str], config: Optional[Path], set_kv: Optional[List[str]]):

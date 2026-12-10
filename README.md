@@ -190,14 +190,65 @@ as the target cue; agreement between microphones is not accuracy.
 
 ### Reliability Gates
 
-Neither command above applies the study's three reliability gates. A gated
-single-file run would first select the target using an enrollment clip, then
-compute segmentation support, speaker separation, and cross-model disagreement
-from the model outputs. It would apply the development calibration constants,
-gate directions, and cutoffs without refitting them on the new recording.
-The result would be an estimate with an accept or review decision, not a
-measured F1. The full three-gate workflow is not yet exposed as a single-file
-command in this repository.
+`ams gate` checks an estimated target-speaker timeline from audio-only model
+outputs and records an accept or review decision. It measures the following
+signals:
+
+- Segmentation support is the fraction of the primary target timeline covered
+  by an independent VAD.
+- Speaker separation is the selected cluster's enrollment similarity minus
+  the highest similarity among the other clusters.
+- Cross-model disagreement is one minus the temporal intersection-over-union
+  of the two target-speaker timelines.
+
+This implementation uses empirical risk percentiles and a cutoff calibrated
+on unlabelled recordings.
+
+Give `ams gate measure` a JSON list with one object per recording. Paths are
+relative to the manifest. Use `start_sec,end_sec` timeline CSVs in elapsed
+seconds on the same WAV timebase. The `primary` timeline can be the
+`final_main_timeline.csv` produced by `ams all`. Generate `vad` with a separate
+speech detector and `secondary` with a separate target-speaker model. Use the
+same target for both models and provide comparable cosine scores for the
+candidate speaker clusters when available.
+
+```json
+[
+  {
+    "recording_id": "recording_01",
+    "duration_sec": 120.0,
+    "primary": "recording_01/final_main_timeline.csv",
+    "vad": "recording_01/independent_vad.csv",
+    "secondary": "recording_01/secondary_main.csv",
+    "selected_speaker": "SPEAKER_00",
+    "speaker_scores": {"SPEAKER_00": 0.81, "SPEAKER_01": 0.73}
+  }
+]
+```
+
+```sh
+ams gate measure development.json --out development_signals.json
+ams gate calibrate development_signals.json --review-fraction 0.10 --out gate_config.json
+ams gate measure test.json --out test_signals.json
+ams gate apply test_signals.json --calibration gate_config.json --out decisions.json
+ams gate evaluate decisions.json references.json --out evaluation.json
+```
+
+Development and test manifests list separate recordings. Calibration uses the
+maximum of the three available risk percentiles and sets a cutoff for the
+requested development review fraction. The applied review fraction can vary
+with ties, missing signals, and the distribution of the evaluation recordings.
+A missing primary speech estimate, VAD, or comparison timeline sends a recording
+to review. If the speaker margin is unavailable, the available timeline signals
+determine the risk and the decision records that the margin was unavailable.
+A header-only comparison CSV represents a successful empty prediction. Omit
+the corresponding path after a model failure so that the signal is unavailable.
+
+Create `references.json` for the evaluation step as an object mapping each
+recording ID to its reference CSV, for example
+`{"recording_01": "new_label/recording_01.csv"}`. The evaluation reads the saved
+decisions and reports retention, F1, and speaking-time MAE for all scored
+recordings and for the accepted and review groups.
 
 ## Compare Two Microphones
 
