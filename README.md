@@ -270,6 +270,65 @@ the runner can reuse existing speaker predictions and regenerate the
 auxiliary timeline to add missing scores to older cached files. The CSVs
 and decisions in that output folder reflect the most recent run.
 
+### Compare four target-speaker selection rules
+
+Use the existing Windows study environment and a completed shared-opening
+study folder containing `cache-v1`. The comparison verifies each WAV hash
+and reuses the saved Pyannote speaker turns, WebRTC VAD and enrollment source.
+It recomputes CAM++ similarities once for the four rules. A separate output
+folder preserves the earlier results. No new Pyannote inference is needed.
+
+From the repository root in VS Code PowerShell, use the paths from your run.
+
+```powershell
+$py = ".\.venv-study-gpu\Scripts\python.exe"
+$baseline = ".\study_out_timeline_934da8a"
+$out = ".\study_out_selection"
+& $py scripts/compare_study_selection.py run --data-root data --baseline $baseline --out $out --pilot PA1 PA3 PA6 PA9
+if ($LASTEXITCODE -ne 0) { throw "Selection run failed. Check the last error before evaluating." }
+& $py scripts/compare_study_selection.py evaluate --data-root data --out $out --pilot-prefer-exact
+if ($LASTEXITCODE -ne 0) { throw "Evaluation failed." }
+Import-Csv "$out\comparison.csv" | Where-Object { $_.participant -eq "All" } | Format-Table cohort, selection, method, retained, timing_labels_scored, mean_f1, mean_abs_speaking_time_error_sec, mean_duration_accuracy_pct, below_floor_caught, below_floor_total
+```
+
+If CAM++ is already available offline, pass `--cam-model` with the full path
+to its ModelScope model directory on `run`. Rerunning the same command resumes
+from completed recordings in `selection-cache`. Use a new output directory
+if you replace the model weights in place.
+
+All rules use the same candidates, each with at least three clean 1.5-second
+clips. The score uses speech after the shared opening.
+
+| Selection | How the winning cluster is chosen |
+| --- | --- |
+| `current` | Most speaking time among clusters within 0.10 of the best centroid cosine |
+| `max_cosine` | Highest centroid cosine to enrollment |
+| `weighted` | Highest cosine plus 0.10 times the cluster's share of all eligible speaking seconds |
+| `matched_seconds` | Most seconds in turns of at least 0.5 s with a CAM++ cosine of at least 0.31 to enrollment |
+
+The weight and minimum turn length are experimental choices. The 0.31
+threshold comes from the CAM++ model configuration. Ties in the alternatives
+use higher centroid cosine, then longer speech, then speaker ID. The winning
+cluster contributes all its post-opening turns to the prediction. Evaluation
+also includes the opening.
+
+Each method ranks timeline disagreement independently. Existing disagreement
+scores are reused when all four methods select the cached speaker. Otherwise
+one auxiliary timeline is shared across methods for that recording. The
+optional `--pilot` group gets its own ranking in addition to the full cohort.
+Both use 90%, 80% and 60% retention targets.
+
+Only `evaluate` reads `new_label`. The full cohort skips ambiguous matches.
+For the pilot, `--pilot-prefer-exact` resolves duplicate exports when one CSV
+stem exactly matches the WAV stem, ignoring case. Omit the flag for the
+standard policy in both cohorts. The default low-accuracy floor is 80%.
+
+Use `comparison.csv` for pooled and per-participant performance and failure
+counts. Use `evaluated_recordings.csv` for individual results. Inspect
+`selections.csv` for changes from the cached baseline and `candidates.csv` for
+the underlying scores. Each cohort and method also has its own decisions
+and screening tables. Keep these study outputs private.
+
 ### Reliability Gates
 
 `ams gate` checks an estimated target-speaker timeline from audio-only model

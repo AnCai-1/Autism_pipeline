@@ -130,7 +130,7 @@ def enrollment_vector(model, y, sr, speakers, vad, boundary):
     return vector
 
 
-def target_prediction(model, prototype, y, sr, speakers, vad, boundary):
+def cluster_candidates(model, prototype, y, sr, speakers, vad, boundary):
     duration = len(y) / sr
     natural = {s: clip_ranges(turns, boundary, duration) for s, turns in speakers.items()}
     candidates = {}
@@ -142,10 +142,20 @@ def target_prediction(model, prototype, y, sr, speakers, vad, boundary):
             if not np.isfinite(cosine):
                 raise ValueError("Invalid CAM++ candidate similarity")
             candidates[name] = {"cosine": cosine, "natural_speech_sec": total_duration(turns)}
-    selected = select_cluster(candidates)
+    return candidates
+
+
+def target_ranges(speakers, vad, boundary, duration, selected):
+    """Include the common opening and the entire selected post-opening cluster."""
     opening = opening_cluster(speakers, vad, boundary)
     prefix = clip_ranges(speakers.get(opening, []), 0, boundary)
-    return selected, merge_ranges(prefix + natural.get(selected, [])), candidates
+    return merge_ranges(prefix + clip_ranges(speakers.get(selected, []), boundary, duration))
+
+
+def target_prediction(model, prototype, y, sr, speakers, vad, boundary):
+    candidates = cluster_candidates(model, prototype, y, sr, speakers, vad, boundary)
+    selected = select_cluster(candidates)
+    return selected, target_ranges(speakers, vad, boundary, len(y) / sr, selected), candidates
 
 
 def external_enrollment(wav, vad, cam, aux):

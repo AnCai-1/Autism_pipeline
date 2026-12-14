@@ -226,7 +226,7 @@ def accuracy_screening(rows, kept, accuracy_floor):
                 unscored_flagged=len(flagged) - len(flagged_scores))
 
 
-def evaluate(groups, out, accuracy_floor=80.0):
+def evaluate(groups, out, accuracy_floor=80.0, *, prefer_exact=False):
     decisions = read_json(out / "decisions.json")
     rows = decisions["recordings"]
     expected = {(name, p.stem) for name, files in groups.items() for p in files}
@@ -246,6 +246,10 @@ def evaluate(groups, out, accuracy_floor=80.0):
     metrics = ["f1", "abs_speaking_time_error_sec", "duration_accuracy_pct"]
     for row in rows:
         matches = labels[row["participant"], canonical(row["recording_id"])]
+        if prefer_exact and len(matches) > 1:
+            exact = [p for p in matches if p.stem.casefold() == row["recording_id"].casefold()]
+            if len(exact) == 1:
+                matches = exact
         if "primary_ranges" not in row or len(matches) != 1:
             row["unscored_reason"] = ("No prediction" if "primary_ranges" not in row else
                                       "No matching new_label" if not matches else "Ambiguous new_label")
