@@ -22,6 +22,9 @@ MIN_VAD_SUPPORT = 0.8
 COSINE_BAND = 0.10
 
 RISKS = ("vad_unsupported_fraction", "plausible_cluster_duration_gap_sec", "model_duration_gap_sec")
+RELATIVE_GAP = "relative_model_duration_gap"
+TIMELINE_GAP = "model_timeline_gap"
+RETENTION_TARGETS = (90, 80, 60)
 
 
 def common_prefix(wavs):
@@ -175,6 +178,27 @@ def auxiliary_timeline(wav, y, sr, vad, model, prototype=None):
     return merge_ranges(hits)
 
 
+def model_duration_gaps(primary_seconds, auxiliary, boundary, duration):
+    if auxiliary is None:
+        return None, None
+    secondary_seconds = total_duration(clip_ranges(auxiliary, boundary, duration))
+    absolute_gap = abs(primary_seconds - secondary_seconds)
+    longer_duration = max(primary_seconds, secondary_seconds)
+    return absolute_gap, absolute_gap / longer_duration if longer_duration else None
+
+
+def model_timeline_gap(primary, auxiliary, boundary, duration):
+    """Fraction of the longer target timeline the models do not share."""
+    if auxiliary is None:
+        return None
+    primary = clip_ranges(primary, boundary, duration)
+    secondary = clip_ranges(auxiliary, boundary, duration)
+    longer_duration = max(total_duration(primary), total_duration(secondary))
+    if not longer_duration:
+        return None
+    return max(0.0, 1 - overlap_duration(primary, secondary) / longer_duration)
+
+
 def measure_risks(selected, candidates, prediction, vad, auxiliary, boundary, duration):
     natural = clip_ranges(prediction, boundary, duration)
     seconds = total_duration(natural)
@@ -184,35 +208,48 @@ def measure_risks(selected, candidates, prediction, vad, auxiliary, boundary, du
         chosen = candidates[selected]["natural_speech_sec"]
         gap = max(abs(chosen - c["natural_speech_sec"]) for c in candidates.values()
                   if best - c["cosine"] <= COSINE_BAND + 1e-12)
+    absolute_gap, relative_gap = model_duration_gaps(seconds, auxiliary, boundary, duration)
     return {
         RISKS[0]: 1 - overlap_duration(natural, vad) / seconds if seconds else None,
         RISKS[1]: gap,
-        RISKS[2]: abs(seconds - total_duration(clip_ranges(auxiliary, boundary, duration)))
-                  if auxiliary is not None else None,
+        RISKS[2]: absolute_gap,
+        RELATIVE_GAP: relative_gap,
+        TIMELINE_GAP: model_timeline_gap(natural, auxiliary, boundary, duration),
     }
 
 
-def rank_recordings(rows, calibration):
-    """Apply the pilot's empirical percentile ranking across all participants."""
+def rank_recordings(rows, calibration=None, *, risk_field=RELATIVE_GAP):
+    """Rank pooled recordings by a disagreement score or by calibrated pilot percentiles."""
     ranked = []
     for row in rows:
-        row.update(risk_rank=None, keep_80=False, keep_60=False)
+        row["risk_rank"] = None
+        row.update({f"keep_{target}": False for target in RETENTION_TARGETS})
         if row["status"] != "ok":
             continue
-        percentiles = []
-        for key in RISKS:
-            v = row[key]
-            values = calibration[key]
-            if v is None or not values:
-                break
-            percentiles.append((bisect_left(values, v) + bisect_right(values, v)) / (2 * len(values)))
-        if len(percentiles) == len(RISKS):
-            high, second, low = sorted(percentiles, reverse=True)
-            tie = sha256(row["recording_id"].encode()).hexdigest()
-            ranked.append(((second, high, low, tie), row))
+        if calibration is None:
+            gap = row.get(risk_field)
+            scores = (gap,) if gap is not None else ()
         else:
+            scores = percentile_rank_key(row, calibration)
+        if not scores:
             row["status"] = "incomplete_gates"
+            continue
+        tie = sha256(row["recording_id"].encode()).hexdigest()
+        ranked.append(((*scores, tie, row.get("participant", "")), row))
     ranked.sort(key=lambda item: item[0])
     for rank, (_, row) in enumerate(ranked, 1):
-        row.update(risk_rank=rank, keep_80=rank <= (len(ranked)*80 + 99)//100,
-                   keep_60=rank <= (len(ranked)*60 + 99)//100)
+        row["risk_rank"] = rank
+        row.update({f"keep_{target}": rank <= (len(ranked) * target + 99) // 100
+                    for target in RETENTION_TARGETS})
+
+
+def percentile_rank_key(row, calibration):
+    percentiles = []
+    for key in RISKS:
+        value, distribution = row[key], calibration[key]
+        if value is None or not distribution:
+            return ()
+        rank_sum = bisect_left(distribution, value) + bisect_right(distribution, value)
+        percentiles.append(rank_sum / (2 * len(distribution)))
+    high, second, low = sorted(percentiles, reverse=True)
+    return second, high, low

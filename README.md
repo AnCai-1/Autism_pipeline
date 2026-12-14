@@ -230,7 +230,7 @@ conversation. Participants without an override still use their shared opening.
 The runner calculates the three risk distributions locally from the first
 11 PA1 and 10 PA3 recordings in filename order, using audio alone. This
 repeats the pilot calibration on the lab predictions. All participants then
-share one ranking. The two retention budgets keep the lowest-risk 80% and
+share one ranking. The retention budgets keep the lowest-risk 90%, 80%, or
 60% of recordings with all three measurements, rounded up. Enrollment
 failures, unavailable target clusters, and incomplete gate scores appear
 with their status and receive neither retention flag. Rerunning the same
@@ -245,10 +245,30 @@ measurements, rank, and retention flags. `decisions.json` contains the frozen
 decisions and full target intervals. The optional evaluation reads timing
 CSVs only from each participant's `new_label` folder and records missing,
 ambiguous, or unsupported references in `evaluated_recordings.csv`.
-`comparison.csv` compares ungated, 80%, and 60% retention for the pooled
+`comparison.csv` compares ungated, 90%, 80%, and 60% retention for the pooled
 study and for each participant using mean F1, speaking-time MAE (seconds),
 and duration accuracy (100 times the shorter duration divided by the longer
-duration). Always check the retained and scored counts.
+duration). `accuracy_screening.csv` counts low-accuracy recordings caught or
+missed and how many flagged recordings meet the accuracy floor or lack a
+usable score. Change the evaluation threshold with `--accuracy-floor 85`.
+
+The runner supports two additional audio-only rankings with `--gate-ranking`
+on `run`. Both compare the models' target-speaker estimates after the
+enrollment opening.
+
+- `relative-disagreement` divides the difference in total speaking times
+  by the larger estimate.
+- `timeline-disagreement` subtracts the shared speaking time divided by the
+  larger estimate from 1. It can flag recordings where the models report
+  similar totals but assign the target to different intervals.
+
+These options work without a PA1/PA3 calibration set. Missing estimates and
+pairs of zero estimates are flagged for review. The retention percentages
+apply to recordings with usable rankings, so those automatic flags can
+increase the overall review share. When rerunning in the same output folder,
+the runner can reuse existing speaker predictions and regenerate the
+auxiliary timeline to add missing scores to older cached files. The CSVs
+and decisions in that output folder reflect the most recent run.
 
 ### Reliability Gates
 
