@@ -1,98 +1,149 @@
-# Target-speaker selection comparison
+# Target-speaker selection and screening
 
-Performance on 221 original recordings from 18 participants and a separately ranked 51-recording pilot subset. The pilot consists of PA1, PA3, PA6 and PA9. The two cohorts overlap.
+The full study covers 221 original recordings across 18 participants. The 51-recording pilot includes PA1, PA3, PA6 and PA9. These participants also appear in the full study. Each selection rule ranks the pilot and full study independently.
 
-[Printable report with per-participant results](selection_report.pdf) · [Offline HTML report](report.html) · [Overall CSV](overall.csv) · [Per-participant CSV](per_participant.csv) · [Speaker changes](speaker_changes.csv) · [Risk cutoffs](thresholds.csv)
+[PDF with participant tables](selection_report.pdf) · [Offline HTML](report.html) · [Overall results](overall.csv) · [Participant results](per_participant.csv) · [Speaker changes](speaker_changes.csv) · [Risk thresholds](thresholds.csv)
+
+## Accuracy source
+
+All accuracy figures use the saved **`without_accuracy`** percentage from the **`comparison`** worksheet for each recording. The match uses participant and recording name. One PA3 recording has no matching row and remains unscored in both cohorts. The reporting step reads the saved values directly and leaves spreadsheet formulas untouched.
+
+Each recording has the same workbook value under every selection rule. The ungated means are therefore identical across rules. Differences after gating reflect which recordings each rule keeps. F1 and speaking-time error provide the method-specific comparison of the predictions.
 
 ## Findings at 80% retention
 
-Across the full study, Current kept 120 scored recordings at or above 80% duration accuracy and left 26 failures in the retained set. Weighted kept 118 reliable recordings and left 27 failures. Weighted had the lowest speaking-time MAE (68.78 s), while Current had the highest mean duration accuracy (87.25%).
+In the full study, Current, Weighted and Matched seconds each caught **20 of 77** recordings below 80% and missed 57. Max cosine caught 17. Current retained 118 of 143 recordings at or above 80%. Matched seconds retained 119 and flagged the one unscored recording.
 
-In the pilot, Weighted achieved 91.23% mean duration accuracy and 37.64 s MAE. Both of its speaker changes were flagged at this target. Its retained predictions therefore use the same speakers as Current on those recordings. The difference in the averages reflects which recordings were retained.
-
-The set of failures depends on the speaker rule. Max cosine caught 28 failures in the full study, compared with 19 for Current, but it started with 58 failures versus 45 and left 30 versus 26. Compare missed failures and reliable recordings kept alongside precision and recall.
+In the pilot, Current, Max cosine and Weighted each caught **3 of 11** and missed 8. Matched seconds caught 2 and missed 9. All four rules kept 32 of the 39 recordings at or above 80%.
 
 ## Reading the tables
 
-All four rules reuse the same Pyannote turns, VAD and enrollment sources. Each rule ranks timeline disagreement separately for each cohort. The budget rounds up over rankable recordings. Missing ranks are flagged automatically. No evaluation labels enter speaker selection or risk ranking.
-
-Kept and flagged counts include unscored recordings. Scored counts retained recordings with valid references. F1 is the mean timeline F1. MAE is mean absolute speaking-time error in seconds. Duration accuracy averages the shorter duration divided by the longer, expressed as a percentage.
-
-A failure has duration accuracy strictly below 80%. Low is the pre-gating count for each rule. Missed is the number still retained. Precision is caught failures divided by scored flags. Recall is caught failures divided by all failures under that rule. A dash means the denominator is zero.
+- **Sheet accuracy** is the mean of the saved percentages among retained recordings with a workbook value (Sheet n). Each recording has equal weight. In the CSVs, `mean_without_accuracy` and `mean_duration_accuracy_pct` contain the same mean.
+- **F1 and MAE** use retained recordings with timing references (Time n). These metrics are unchanged from the original `new_label` evaluation. MAE is the mean absolute speaking-time error in seconds.
+- **Low** counts all workbook values strictly below 80% before gating. Caught counts those flagged. Missed counts those retained. Exactly 80% is in the higher group.
+- **Precision** divides caught by flagged recordings with a workbook value. **Recall** divides caught by all low scores. A dash indicates a zero denominator. Kept and flagged counts include unscored recordings.
 
 ## Full study
 
-221 recordings across 18 participants. 179 scored and 42 unscored before gating. Ambiguous reference matches are excluded.
+221 recordings across 18 participants. Before gating, 220 had a workbook score, 77 were below 80% and 179 had a timing reference. Ambiguous timing references were excluded.
 
-| Target | Selection | Kept | Flagged | Scored | F1 | MAE (s) | Accuracy | Low | Caught | Missed | ≥80% flagged | Unscored flags | Precision | Recall |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Ungated | Current | 221 | 0 | 179 | 0.748 | 93.48 | 83.51% | 45 | 0 | 45 | 0 | 0 | — | 0.0% |
-| Ungated | Max cosine | 221 | 0 | 179 | 0.724 | 114.93 | 80.25% | 58 | 0 | 58 | 0 | 0 | — | 0.0% |
-| Ungated | Weighted | 221 | 0 | 179 | 0.737 | 108.19 | 81.46% | 52 | 0 | 52 | 0 | 0 | — | 0.0% |
-| Ungated | Matched seconds | 221 | 0 | 179 | 0.721 | 126.20 | 82.51% | 55 | 0 | 55 | 0 | 0 | — | 0.0% |
-| 90% | Current | 198 | 23 | 162 | 0.760 | 88.73 | 85.21% | 45 | 9 | 36 | 8 | 6 | 52.9% | 20.0% |
-| 90% | Max cosine | 198 | 23 | 160 | 0.748 | 89.54 | 83.85% | 58 | 15 | 43 | 4 | 4 | 78.9% | 25.9% |
-| 90% | Weighted | 198 | 23 | 161 | 0.757 | 85.37 | 84.39% | 52 | 13 | 39 | 5 | 5 | 72.2% | 25.0% |
-| 90% | Matched seconds | 198 | 23 | 164 | 0.740 | 95.81 | 84.41% | 55 | 10 | 45 | 5 | 8 | 66.7% | 18.2% |
-| 80% | Current | 176 | 45 | 146 | 0.784 | 73.41 | 87.25% | 45 | 19 | 26 | 14 | 12 | 57.6% | 42.2% |
-| 80% | Max cosine | 176 | 45 | 143 | 0.771 | 72.03 | 86.58% | 58 | 28 | 30 | 8 | 9 | 77.8% | 48.3% |
-| 80% | Weighted | 176 | 45 | 145 | 0.779 | 68.78 | 87.00% | 52 | 25 | 27 | 9 | 11 | 73.5% | 48.1% |
-| 80% | Matched seconds | 176 | 45 | 147 | 0.762 | 87.73 | 85.83% | 55 | 21 | 34 | 11 | 13 | 65.6% | 38.2% |
-| 60% | Current | 132 | 89 | 112 | 0.816 | 60.51 | 89.67% | 45 | 32 | 13 | 35 | 22 | 47.8% | 71.1% |
-| 60% | Max cosine | 132 | 89 | 111 | 0.820 | 52.48 | 90.05% | 58 | 46 | 12 | 22 | 21 | 67.6% | 79.3% |
-| 60% | Weighted | 132 | 89 | 111 | 0.819 | 52.28 | 90.17% | 52 | 40 | 12 | 28 | 21 | 58.8% | 76.9% |
-| 60% | Matched seconds | 132 | 89 | 111 | 0.800 | 72.57 | 88.44% | 55 | 38 | 17 | 30 | 21 | 55.9% | 69.1% |
+### Retained recordings
 
-### Speaker changes compared with Current before gating
+| Target | Selection | Kept | Flagged | Sheet n | Sheet accuracy | Time n | F1 | MAE (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ungated | Current | 221 | 0 | 220 | 81.20% | 179 | 0.748 | 93.48 |
+| Ungated | Max cosine | 221 | 0 | 220 | 81.20% | 179 | 0.724 | 114.93 |
+| Ungated | Weighted | 221 | 0 | 220 | 81.20% | 179 | 0.737 | 108.19 |
+| Ungated | Matched seconds | 221 | 0 | 220 | 81.20% | 179 | 0.721 | 126.20 |
+| 90% | Current | 198 | 23 | 197 | 81.87% | 162 | 0.760 | 88.73 |
+| 90% | Max cosine | 198 | 23 | 197 | 81.42% | 160 | 0.748 | 89.54 |
+| 90% | Weighted | 198 | 23 | 197 | 81.77% | 161 | 0.757 | 85.37 |
+| 90% | Matched seconds | 198 | 23 | 198 | 81.45% | 164 | 0.740 | 95.81 |
+| 80% | Current | 176 | 45 | 175 | 82.63% | 146 | 0.784 | 73.41 |
+| 80% | Max cosine | 176 | 45 | 175 | 82.21% | 143 | 0.771 | 72.03 |
+| 80% | Weighted | 176 | 45 | 175 | 82.60% | 145 | 0.779 | 68.78 |
+| 80% | Matched seconds | 176 | 45 | 176 | 82.72% | 147 | 0.762 | 87.73 |
+| 60% | Current | 132 | 89 | 132 | 85.86% | 112 | 0.816 | 60.51 |
+| 60% | Max cosine | 132 | 89 | 132 | 85.20% | 111 | 0.820 | 52.48 |
+| 60% | Weighted | 132 | 89 | 132 | 85.33% | 111 | 0.819 | 52.28 |
+| 60% | Matched seconds | 132 | 89 | 132 | 83.82% | 111 | 0.800 | 72.57 |
 
-| Selection | Changed | Scored changes | Unscored changes | Failures resolved | New failures | Net fewer failures |
-|---|---:|---:|---:|---:|---:|---:|
-| Current | 0 | 0 | 0 | 0 | 0 | 0 |
-| Max cosine | 23 | 19 | 4 | 0 | 13 | -13 |
-| Weighted | 16 | 14 | 2 | 0 | 7 | -7 |
-| Matched seconds | 41 | 34 | 7 | 6 | 16 | -10 |
+### Detecting low accuracy
+
+| Target | Selection | Low | Caught | Missed | ≥80% flagged | Unscored flags | Precision | Recall |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ungated | Current | 77 | 0 | 77 | 0 | 0 | — | 0.0% |
+| Ungated | Max cosine | 77 | 0 | 77 | 0 | 0 | — | 0.0% |
+| Ungated | Weighted | 77 | 0 | 77 | 0 | 0 | — | 0.0% |
+| Ungated | Matched seconds | 77 | 0 | 77 | 0 | 0 | — | 0.0% |
+| 90% | Current | 77 | 9 | 68 | 14 | 0 | 39.1% | 11.7% |
+| 90% | Max cosine | 77 | 8 | 69 | 15 | 0 | 34.8% | 10.4% |
+| 90% | Weighted | 77 | 10 | 67 | 13 | 0 | 43.5% | 13.0% |
+| 90% | Matched seconds | 77 | 8 | 69 | 14 | 1 | 36.4% | 10.4% |
+| 80% | Current | 77 | 20 | 57 | 25 | 0 | 44.4% | 26.0% |
+| 80% | Max cosine | 77 | 17 | 60 | 28 | 0 | 37.8% | 22.1% |
+| 80% | Weighted | 77 | 20 | 57 | 25 | 0 | 44.4% | 26.0% |
+| 80% | Matched seconds | 77 | 20 | 57 | 24 | 1 | 45.5% | 26.0% |
+| 60% | Current | 77 | 47 | 30 | 41 | 1 | 53.4% | 61.0% |
+| 60% | Max cosine | 77 | 45 | 32 | 43 | 1 | 51.1% | 58.4% |
+| 60% | Weighted | 77 | 46 | 31 | 42 | 1 | 52.3% | 59.7% |
+| 60% | Matched seconds | 77 | 40 | 37 | 48 | 1 | 45.5% | 51.9% |
+
+### Speaker choices that differ from Current
+
+| Selection | Changed | Below 80% | ≥80% | Unscored | Kept at 90% | Kept at 80% | Kept at 60% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Max cosine | 23 | 11 | 12 | 0 | 15 | 9 | 1 |
+| Weighted | 16 | 7 | 9 | 0 | 11 | 6 | 1 |
+| Matched seconds | 41 | 17 | 23 | 1 | 29 | 21 | 9 |
 
 ## Pilot
 
-51 recordings across 4 participants. 45 scored and 6 unscored before gating. Exact CSV stems take priority among duplicate exports. This recovers 5 scores within these four participants compared with standard matching.
+51 recordings across 4 participants. Before gating, 50 had a workbook score, 11 were below 80% and 45 had a timing reference. The pilot used `--pilot-prefer-exact` to prefer exact filenames among duplicate timing exports.
 
-| Target | Selection | Kept | Flagged | Scored | F1 | MAE (s) | Accuracy | Low | Caught | Missed | ≥80% flagged | Unscored flags | Precision | Recall |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Ungated | Current | 51 | 0 | 45 | 0.784 | 92.09 | 84.27% | 9 | 0 | 9 | 0 | 0 | — | 0.0% |
-| Ungated | Max cosine | 51 | 0 | 45 | 0.768 | 99.45 | 81.77% | 11 | 0 | 11 | 0 | 0 | — | 0.0% |
-| Ungated | Weighted | 51 | 0 | 45 | 0.782 | 91.07 | 83.34% | 10 | 0 | 10 | 0 | 0 | — | 0.0% |
-| Ungated | Matched seconds | 51 | 0 | 45 | 0.737 | 188.54 | 80.43% | 13 | 0 | 13 | 0 | 0 | — | 0.0% |
-| 90% | Current | 46 | 5 | 40 | 0.825 | 50.96 | 89.29% | 9 | 4 | 5 | 1 | 0 | 80.0% | 44.4% |
-| 90% | Max cosine | 46 | 5 | 40 | 0.801 | 79.23 | 85.84% | 11 | 4 | 7 | 1 | 0 | 80.0% | 36.4% |
-| 90% | Weighted | 46 | 5 | 40 | 0.813 | 75.32 | 87.02% | 10 | 4 | 6 | 1 | 0 | 80.0% | 40.0% |
-| 90% | Matched seconds | 46 | 5 | 41 | 0.781 | 119.89 | 85.22% | 13 | 4 | 9 | 0 | 1 | 100.0% | 30.8% |
-| 80% | Current | 41 | 10 | 37 | 0.839 | 45.53 | 90.08% | 9 | 6 | 3 | 2 | 2 | 75.0% | 66.7% |
-| 80% | Max cosine | 41 | 10 | 35 | 0.845 | 37.70 | 90.93% | 11 | 8 | 3 | 2 | 0 | 80.0% | 72.7% |
-| 80% | Weighted | 41 | 10 | 35 | 0.854 | 37.64 | 91.23% | 10 | 8 | 2 | 2 | 0 | 80.0% | 80.0% |
-| 80% | Matched seconds | 41 | 10 | 36 | 0.819 | 72.92 | 87.63% | 13 | 7 | 6 | 2 | 1 | 77.8% | 53.8% |
-| 60% | Current | 31 | 20 | 29 | 0.873 | 33.33 | 92.40% | 9 | 8 | 1 | 8 | 4 | 50.0% | 88.9% |
-| 60% | Max cosine | 31 | 20 | 29 | 0.874 | 32.02 | 92.64% | 11 | 10 | 1 | 6 | 4 | 62.5% | 90.9% |
-| 60% | Weighted | 31 | 20 | 29 | 0.874 | 34.13 | 92.25% | 10 | 9 | 1 | 7 | 4 | 56.2% | 90.0% |
-| 60% | Matched seconds | 31 | 20 | 29 | 0.869 | 36.03 | 91.90% | 13 | 12 | 1 | 4 | 4 | 75.0% | 92.3% |
+### Retained recordings
 
-### Speaker changes compared with Current before gating
+| Target | Selection | Kept | Flagged | Sheet n | Sheet accuracy | Time n | F1 | MAE (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ungated | Current | 51 | 0 | 50 | 87.43% | 45 | 0.784 | 92.09 |
+| Ungated | Max cosine | 51 | 0 | 50 | 87.43% | 45 | 0.768 | 99.45 |
+| Ungated | Weighted | 51 | 0 | 50 | 87.43% | 45 | 0.782 | 91.07 |
+| Ungated | Matched seconds | 51 | 0 | 50 | 87.43% | 45 | 0.737 | 188.54 |
+| 90% | Current | 46 | 5 | 45 | 87.56% | 40 | 0.825 | 50.96 |
+| 90% | Max cosine | 46 | 5 | 45 | 87.36% | 40 | 0.801 | 79.23 |
+| 90% | Weighted | 46 | 5 | 45 | 87.49% | 40 | 0.813 | 75.32 |
+| 90% | Matched seconds | 46 | 5 | 46 | 87.86% | 41 | 0.781 | 119.89 |
+| 80% | Current | 41 | 10 | 40 | 88.74% | 37 | 0.839 | 45.53 |
+| 80% | Max cosine | 41 | 10 | 40 | 88.52% | 35 | 0.845 | 37.70 |
+| 80% | Weighted | 41 | 10 | 40 | 88.79% | 35 | 0.854 | 37.64 |
+| 80% | Matched seconds | 41 | 10 | 41 | 88.31% | 36 | 0.819 | 72.92 |
+| 60% | Current | 31 | 20 | 31 | 90.27% | 29 | 0.873 | 33.33 |
+| 60% | Max cosine | 31 | 20 | 31 | 90.24% | 29 | 0.874 | 32.02 |
+| 60% | Weighted | 31 | 20 | 31 | 90.18% | 29 | 0.874 | 34.13 |
+| 60% | Matched seconds | 31 | 20 | 31 | 90.43% | 29 | 0.869 | 36.03 |
 
-| Selection | Changed | Scored changes | Unscored changes | Failures resolved | New failures | Net fewer failures |
-|---|---:|---:|---:|---:|---:|---:|
-| Current | 0 | 0 | 0 | 0 | 0 | 0 |
-| Max cosine | 3 | 3 | 0 | 0 | 2 | -2 |
-| Weighted | 2 | 2 | 0 | 0 | 1 | -1 |
-| Matched seconds | 9 | 8 | 1 | 1 | 5 | -4 |
+### Detecting low accuracy
+
+| Target | Selection | Low | Caught | Missed | ≥80% flagged | Unscored flags | Precision | Recall |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ungated | Current | 11 | 0 | 11 | 0 | 0 | — | 0.0% |
+| Ungated | Max cosine | 11 | 0 | 11 | 0 | 0 | — | 0.0% |
+| Ungated | Weighted | 11 | 0 | 11 | 0 | 0 | — | 0.0% |
+| Ungated | Matched seconds | 11 | 0 | 11 | 0 | 0 | — | 0.0% |
+| 90% | Current | 11 | 1 | 10 | 4 | 0 | 20.0% | 9.1% |
+| 90% | Max cosine | 11 | 1 | 10 | 4 | 0 | 20.0% | 9.1% |
+| 90% | Weighted | 11 | 1 | 10 | 4 | 0 | 20.0% | 9.1% |
+| 90% | Matched seconds | 11 | 1 | 10 | 3 | 1 | 25.0% | 9.1% |
+| 80% | Current | 11 | 3 | 8 | 7 | 0 | 30.0% | 27.3% |
+| 80% | Max cosine | 11 | 3 | 8 | 7 | 0 | 30.0% | 27.3% |
+| 80% | Weighted | 11 | 3 | 8 | 7 | 0 | 30.0% | 27.3% |
+| 80% | Matched seconds | 11 | 2 | 9 | 7 | 1 | 22.2% | 18.2% |
+| 60% | Current | 11 | 6 | 5 | 13 | 1 | 31.6% | 54.5% |
+| 60% | Max cosine | 11 | 6 | 5 | 13 | 1 | 31.6% | 54.5% |
+| 60% | Weighted | 11 | 6 | 5 | 13 | 1 | 31.6% | 54.5% |
+| 60% | Matched seconds | 11 | 7 | 4 | 12 | 1 | 36.8% | 63.6% |
+
+### Speaker choices that differ from Current
+
+| Selection | Changed | Below 80% | ≥80% | Unscored | Kept at 90% | Kept at 80% | Kept at 60% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Max cosine | 3 | 1 | 2 | 0 | 1 | 0 | 0 |
+| Weighted | 2 | 1 | 1 | 0 | 1 | 0 | 0 |
+| Matched seconds | 9 | 2 | 6 | 1 | 5 | 3 | 0 |
 
 ## Protocol
 
-- **Current** selects the longest post-opening speaker cluster within 0.10 of the best enrollment cosine.
-- **Max cosine** selects the highest centroid cosine.
+- **Current** selects the cluster with the longest post-opening speech among those within 0.10 of the best enrollment cosine.
+- **Max cosine** selects the cluster with the highest centroid cosine.
 - **Weighted** maximizes cosine plus 0.10 times the cluster’s share of eligible speech.
-- **Matched seconds** sums durations of turns at least 0.5 s long with cosine at least 0.31. The selected cluster contributes all of its turns.
+- **Matched seconds** sums durations of turns at least 0.5 seconds long with CAM++ cosine at least 0.31. The selected cluster contributes all its turns.
 
-The score excludes the shared opening while evaluation includes it. All eight decisions were frozen before reading the new_label references. The pilot was reranked independently. Each PA’s retention follows its cohort ranking.
+All four rules reuse the same Pyannote diarization. For each cohort and selection rule, the gate ranks recordings across participants by timeline disagreement, excluding the opening. The retention budget rounds up among recordings with a risk score. At gated settings, one full-study recording without a rank is automatically flagged. Participant counts follow the pooled decisions.
 
-Source commit [720c81f](https://github.com/AnCai-1/Autism_pipeline/commit/720c81fad35bf05e51f3d9b854b4e978b4f3c8a6). Executed with Python 3.11, PyTorch 2.8.0+cu126 and an NVIDIA GeForce RTX 2080. Current selected a different speaker from the cached run in 0 of 221 recordings.
+All speaker choices and gate decisions were frozen before evaluation. The workbook correction preserves those decisions, the thresholds and the original timing metrics. No labels or workbook percentages were used for selection, ranking or tuning.
 
-Only summary performance metrics are included. The source recordings, recording identifiers, annotations, predictions, model files and intermediate artifacts are excluded.
+Source commit [720c81f](https://github.com/AnCai-1/Autism_pipeline/commit/720c81fad35bf05e51f3d9b854b4e978b4f3c8a6). The original run used an NVIDIA GeForce RTX 2080. The Current rule reproduced the archived speaker choices across all 221 recordings.
+
+Only aggregate study and participant summaries are included here. Source recordings, workbooks, individual matches, annotations and model artifacts remain local.
