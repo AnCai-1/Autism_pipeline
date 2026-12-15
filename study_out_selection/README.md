@@ -1,4 +1,13 @@
-# Target-speaker selection and screening
+# Target-speaker selection with workbook accuracy
+
+[View the label-based duration accuracy results](../study_out_selection_label_accuracy/) · [Original snapshot](https://github.com/AnCai-1/Autism_pipeline/tree/f76cd53df65db60e6b78b7644557b2a4178b2a82/study_out_selection)
+
+| Accuracy source | Full study scored | Pilot scored | What the score measures |
+| --- | ---: | ---: | --- |
+| **Workbook (this report)** | 220 / 221 | 50 / 51 | Each matched recording has one saved `comparison!without_accuracy` value shared across speaker choices. |
+| [Label-based](../study_out_selection_label_accuracy/) | 179 / 221 | 45 / 51 | Each method’s predicted speaking time is compared with its `new_label` reference using the shorter duration divided by the longer. |
+
+Both reports use the same speaker choices, risk rankings, retention decisions, F1 and speaking-time MAE. The accuracy definitions and the recordings with scores differ, so compare accuracy and failure counts within each report.
 
 The full study covers 221 original recordings across 18 participants. The 51-recording pilot includes PA1, PA3, PA6 and PA9. These participants also appear in the full study. Each selection rule ranks the pilot and full study independently.
 
