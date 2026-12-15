@@ -1,0 +1,684 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>CAM++ segment verification</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--ink:#142f43;--accent:#006960}
+body{font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);margin:0;background:#f3f6f8}
+main{max-width:1450px;margin:auto;padding:24px 3vw}
+header{border-top:5px solid var(--accent);padding:18px 0}
+h1{font-size:clamp(27px,3vw,37px);letter-spacing:-.02em;line-height:1.2;margin:5px 0 13px}
+h2{font-size:22px;margin:0 0 4px}p{margin:0 0 12px} .label{font-size:12px;letter-spacing:.095em;color:var(--accent);font-weight:bold;text-transform:uppercase}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav label{font-weight:650}
+select{font:inherit;color:inherit;border:1px solid #8ba3ad;padding:7px 12px;background:white;border-radius:4px}
+a{color:#005c85}section,aside{margin-top:5px;padding:20px;background:white;border:1px solid #d7e0e5;border-radius:7px}
+aside{margin-top:18px}aside p{margin:8px 0;color:#3e5565}aside b{color:var(--ink)}
+.scroller{overflow-x:auto}
+table{font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:0;width:100%;font-size:14px;white-space:nowrap}
+td,th{text-align:right;padding:8px 10px;border-bottom:1px solid #e1e9ec}
+td:first-child,td:nth-child(2),th:first-child,th:nth-child(2){text-align:left}
+td:first-child{font-weight:650;color:var(--accent)}
+th{background:var(--ink);color:white}tr:nth-child(8n+5),tr:nth-child(8n+6),tr:nth-child(8n+7),tr:nth-child(8n+8){background:#eef6f6}
+tr:nth-child(4n+1) td{border-top:1px solid #b6c8d2}
+td:nth-child(6),td:nth-child(11){font-weight:650}tbody tr:hover{background:#fff4df}
+.positive{color:#086554;font-weight:bold}.negative{color:#aa382e;font-weight:bold}
+footer{margin:18px 0;color:#426176;font-size:13px}
+@media print{@page{size:landscape;margin:9mm}body{background:white;font-size:10px}main,section,aside{padding:0;border:none}nav,footer{display:none}header{padding:6px 0}table{font-size:9px}th,td{padding:4px 6px}th{color:black;background:#e1ebed}aside p{margin:4px 0}h1{font-size:20px}h2{font-size:15px}}
+</style></head><body><main><header>
+<div class="label">Segment verification &nbsp; / &nbsp; 2311e25 &nbsp; / &nbsp; RTX 2080</div>
+<h1>CAM++ edits to target-speaker timelines</h1>
+<nav><label for="pa">Show results for</label><select id="pa">
+<option value="All">All participants</option>
+<option value="PA0">PA0</option>
+<option value="PA1">PA1</option>
+<option value="PA2">PA2</option>
+<option value="PA3">PA3</option>
+<option value="PA4">PA4</option>
+<option value="PA5">PA5</option>
+<option value="PA6">PA6</option>
+<option value="PA7">PA7</option>
+<option value="PA8">PA8</option>
+<option value="PA9">PA9</option>
+<option value="PA10">PA10</option>
+<option value="PA11">PA11</option>
+<option value="PA12">PA12</option>
+<option value="PA13">PA13</option>
+<option value="PA14">PA14</option>
+<option value="PA15">PA15</option>
+<option value="PA16">PA16</option>
+<option value="PA18">PA18</option>
+</select><a href="segment_report.xlsx">Excel workbook</a><a href="overall.csv">Overall CSV</a><a href="per_participant.csv">Participant CSV</a></nav></header>
+<section id="All"><h2>All participants</h2><p>221 recordings   /   220 workbook totals   /   179 timing references   /   65 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">221</td><td class="">0</td><td class="">220</td><td class="">82.12%</td><td class="">0.00</td><td class="">100.00</td><td class="">179</td><td class="">0.748</td><td class="">65</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">221</td><td class="">0</td><td class="">220</td><td class="">82.51%</td><td class="positive">+0.39</td><td class="">101.01</td><td class="">179</td><td class="">0.754</td><td class="">71</td><td class="">7</td><td class="">13</td><td class="negative">-6</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">221</td><td class="">0</td><td class="">220</td><td class="">82.35%</td><td class="positive">+0.23</td><td class="">97.69</td><td class="">179</td><td class="">0.748</td><td class="">66</td><td class="">2</td><td class="">3</td><td class="negative">-1</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">221</td><td class="">0</td><td class="">220</td><td class="">82.89%</td><td class="positive">+0.77</td><td class="">97.97</td><td class="">179</td><td class="">0.754</td><td class="">67</td><td class="">9</td><td class="">11</td><td class="negative">-2</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">198</td><td class="">23</td><td class="">197</td><td class="">83.57%</td><td class="">0.00</td><td class="">97.04</td><td class="">162</td><td class="">0.760</td><td class="">53</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">198</td><td class="">23</td><td class="">197</td><td class="">83.83%</td><td class="positive">+0.26</td><td class="">99.25</td><td class="">162</td><td class="">0.763</td><td class="">59</td><td class="">7</td><td class="">13</td><td class="negative">-6</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">198</td><td class="">23</td><td class="">197</td><td class="">83.64%</td><td class="positive">+0.07</td><td class="">95.65</td><td class="">162</td><td class="">0.761</td><td class="">54</td><td class="">1</td><td class="">2</td><td class="negative">-1</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">198</td><td class="">23</td><td class="">197</td><td class="">84.03%</td><td class="positive">+0.46</td><td class="">97.09</td><td class="">162</td><td class="">0.764</td><td class="">56</td><td class="">8</td><td class="">11</td><td class="negative">-3</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">176</td><td class="">45</td><td class="">175</td><td class="">85.81%</td><td class="">0.00</td><td class="">84.12</td><td class="">146</td><td class="">0.784</td><td class="">38</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">176</td><td class="">45</td><td class="">175</td><td class="">85.45%</td><td class="negative">-0.36</td><td class="">91.76</td><td class="">146</td><td class="">0.781</td><td class="">44</td><td class="">6</td><td class="">12</td><td class="negative">-6</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">176</td><td class="">45</td><td class="">175</td><td class="">85.93%</td><td class="positive">+0.12</td><td class="">82.66</td><td class="">146</td><td class="">0.784</td><td class="">38</td><td class="">1</td><td class="">1</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">176</td><td class="">45</td><td class="">175</td><td class="">85.65%</td><td class="negative">-0.16</td><td class="">89.83</td><td class="">146</td><td class="">0.782</td><td class="">41</td><td class="">7</td><td class="">10</td><td class="negative">-3</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">132</td><td class="">89</td><td class="">132</td><td class="">88.67%</td><td class="">0.00</td><td class="">68.56</td><td class="">112</td><td class="">0.816</td><td class="">18</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">132</td><td class="">89</td><td class="">132</td><td class="">87.98%</td><td class="negative">-0.69</td><td class="">78.05</td><td class="">112</td><td class="">0.808</td><td class="">22</td><td class="">5</td><td class="">9</td><td class="negative">-4</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">132</td><td class="">89</td><td class="">132</td><td class="">88.80%</td><td class="positive">+0.13</td><td class="">67.66</td><td class="">112</td><td class="">0.817</td><td class="">19</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">132</td><td class="">89</td><td class="">132</td><td class="">88.18%</td><td class="negative">-0.49</td><td class="">76.72</td><td class="">112</td><td class="">0.809</td><td class="">21</td><td class="">5</td><td class="">8</td><td class="negative">-3</td></tr>
+</tbody></table></div></section>
+<section id="PA0"><h2>PA0</h2><p>9 recordings   /   9 workbook totals   /   2 timing references   /   2 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">82.13%</td><td class="">0.00</td><td class="">39.65</td><td class="">2</td><td class="">0.873</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">80.03%</td><td class="negative">-2.10</td><td class="">44.72</td><td class="">2</td><td class="">0.866</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">82.54%</td><td class="positive">+0.42</td><td class="">38.12</td><td class="">2</td><td class="">0.872</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">80.41%</td><td class="negative">-1.71</td><td class="">43.18</td><td class="">2</td><td class="">0.866</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">80.28%</td><td class="">0.00</td><td class="">44.27</td><td class="">2</td><td class="">0.873</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">79.63%</td><td class="negative">-0.65</td><td class="">48.20</td><td class="">2</td><td class="">0.866</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">80.75%</td><td class="positive">+0.47</td><td class="">42.54</td><td class="">2</td><td class="">0.872</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">80.06%</td><td class="negative">-0.22</td><td class="">46.48</td><td class="">2</td><td class="">0.866</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">6</td><td class="">3</td><td class="">6</td><td class="">91.45%</td><td class="">0.00</td><td class="">22.73</td><td class="">2</td><td class="">0.873</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">6</td><td class="">3</td><td class="">6</td><td class="">90.71%</td><td class="negative">-0.74</td><td class="">27.38</td><td class="">2</td><td class="">0.866</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">6</td><td class="">3</td><td class="">6</td><td class="">91.75%</td><td class="positive">+0.30</td><td class="">21.80</td><td class="">2</td><td class="">0.872</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">6</td><td class="">3</td><td class="">6</td><td class="">90.96%</td><td class="negative">-0.48</td><td class="">26.45</td><td class="">2</td><td class="">0.866</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">91.00%</td><td class="">0.00</td><td class="">21.55</td><td class="">1</td><td class="">0.908</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">90.96%</td><td class="negative">-0.04</td><td class="">22.84</td><td class="">1</td><td class="">0.899</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">91.27%</td><td class="positive">+0.27</td><td class="">20.86</td><td class="">1</td><td class="">0.905</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">91.19%</td><td class="positive">+0.19</td><td class="">22.14</td><td class="">1</td><td class="">0.897</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+</tbody></table></div></section>
+<section id="PA1"><h2>PA1</h2><p>22 recordings   /   22 workbook totals   /   14 timing references   /   4 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.11%</td><td class="">0.00</td><td class="">65.30</td><td class="">14</td><td class="">0.907</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.58%</td><td class="positive">+0.47</td><td class="">61.97</td><td class="">14</td><td class="">0.909</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.01%</td><td class="negative">-0.10</td><td class="">66.35</td><td class="">14</td><td class="">0.909</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.47%</td><td class="positive">+0.36</td><td class="">63.03</td><td class="">14</td><td class="">0.910</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.11%</td><td class="">0.00</td><td class="">65.30</td><td class="">14</td><td class="">0.907</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.58%</td><td class="positive">+0.47</td><td class="">61.97</td><td class="">14</td><td class="">0.909</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.01%</td><td class="negative">-0.10</td><td class="">66.35</td><td class="">14</td><td class="">0.909</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.47%</td><td class="positive">+0.36</td><td class="">63.03</td><td class="">14</td><td class="">0.910</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.11%</td><td class="">0.00</td><td class="">65.30</td><td class="">14</td><td class="">0.907</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.58%</td><td class="positive">+0.47</td><td class="">61.97</td><td class="">14</td><td class="">0.909</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.01%</td><td class="negative">-0.10</td><td class="">66.35</td><td class="">14</td><td class="">0.909</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">22</td><td class="">0</td><td class="">22</td><td class="">89.47%</td><td class="positive">+0.36</td><td class="">63.03</td><td class="">14</td><td class="">0.910</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">21</td><td class="">1</td><td class="">21</td><td class="">89.73%</td><td class="">0.00</td><td class="">59.48</td><td class="">14</td><td class="">0.907</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">21</td><td class="">1</td><td class="">21</td><td class="">90.19%</td><td class="positive">+0.46</td><td class="">56.20</td><td class="">14</td><td class="">0.909</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">21</td><td class="">1</td><td class="">21</td><td class="">89.79%</td><td class="positive">+0.06</td><td class="">59.24</td><td class="">14</td><td class="">0.909</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">21</td><td class="">1</td><td class="">21</td><td class="">90.25%</td><td class="positive">+0.52</td><td class="">55.97</td><td class="">14</td><td class="">0.910</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+</tbody></table></div></section>
+<section id="PA2"><h2>PA2</h2><p>16 recordings   /   16 workbook totals   /   5 timing references   /   6 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">16</td><td class="">0</td><td class="">16</td><td class="">79.01%</td><td class="">0.00</td><td class="">118.76</td><td class="">5</td><td class="">0.689</td><td class="">6</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">16</td><td class="">0</td><td class="">16</td><td class="">81.50%</td><td class="positive">+2.49</td><td class="">105.18</td><td class="">5</td><td class="">0.725</td><td class="">6</td><td class="">1</td><td class="">1</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">16</td><td class="">0</td><td class="">16</td><td class="">79.39%</td><td class="positive">+0.38</td><td class="">117.06</td><td class="">5</td><td class="">0.693</td><td class="">6</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">16</td><td class="">0</td><td class="">16</td><td class="">82.07%</td><td class="positive">+3.06</td><td class="">103.07</td><td class="">5</td><td class="">0.728</td><td class="">5</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">14</td><td class="">2</td><td class="">14</td><td class="">82.69%</td><td class="">0.00</td><td class="">102.89</td><td class="">4</td><td class="">0.803</td><td class="">5</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">14</td><td class="">2</td><td class="">14</td><td class="">83.66%</td><td class="positive">+0.98</td><td class="">97.84</td><td class="">4</td><td class="">0.800</td><td class="">5</td><td class="">1</td><td class="">1</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">14</td><td class="">2</td><td class="">14</td><td class="">83.12%</td><td class="positive">+0.44</td><td class="">100.94</td><td class="">4</td><td class="">0.807</td><td class="">5</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">14</td><td class="">2</td><td class="">14</td><td class="">84.31%</td><td class="positive">+1.63</td><td class="">95.42</td><td class="">4</td><td class="">0.804</td><td class="">4</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">14</td><td class="">2</td><td class="">14</td><td class="">82.69%</td><td class="">0.00</td><td class="">102.89</td><td class="">4</td><td class="">0.803</td><td class="">5</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">14</td><td class="">2</td><td class="">14</td><td class="">83.66%</td><td class="positive">+0.98</td><td class="">97.84</td><td class="">4</td><td class="">0.800</td><td class="">5</td><td class="">1</td><td class="">1</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">14</td><td class="">2</td><td class="">14</td><td class="">83.12%</td><td class="positive">+0.44</td><td class="">100.94</td><td class="">4</td><td class="">0.807</td><td class="">5</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">14</td><td class="">2</td><td class="">14</td><td class="">84.31%</td><td class="positive">+1.63</td><td class="">95.42</td><td class="">4</td><td class="">0.804</td><td class="">4</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">11</td><td class="">5</td><td class="">11</td><td class="">83.38%</td><td class="">0.00</td><td class="">119.02</td><td class="">4</td><td class="">0.803</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">11</td><td class="">5</td><td class="">11</td><td class="">84.54%</td><td class="positive">+1.16</td><td class="">112.73</td><td class="">4</td><td class="">0.800</td><td class="">3</td><td class="">1</td><td class="">1</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">11</td><td class="">5</td><td class="">11</td><td class="">84.17%</td><td class="positive">+0.79</td><td class="">115.98</td><td class="">4</td><td class="">0.807</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">11</td><td class="">5</td><td class="">11</td><td class="">85.48%</td><td class="positive">+2.11</td><td class="">109.40</td><td class="">4</td><td class="">0.804</td><td class="">2</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+</tbody></table></div></section>
+<section id="PA3"><h2>PA3</h2><p>19 recordings   /   18 workbook totals   /   16 timing references   /   8 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">19</td><td class="">0</td><td class="">18</td><td class="">74.38%</td><td class="">0.00</td><td class="">168.37</td><td class="">16</td><td class="">0.648</td><td class="">8</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">19</td><td class="">0</td><td class="">18</td><td class="">71.86%</td><td class="negative">-2.52</td><td class="">176.45</td><td class="">16</td><td class="">0.647</td><td class="">12</td><td class="">0</td><td class="">4</td><td class="negative">-4</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">19</td><td class="">0</td><td class="">18</td><td class="">73.48%</td><td class="negative">-0.91</td><td class="">171.11</td><td class="">16</td><td class="">0.644</td><td class="">9</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">19</td><td class="">0</td><td class="">18</td><td class="">70.95%</td><td class="negative">-3.44</td><td class="">179.19</td><td class="">16</td><td class="">0.643</td><td class="">11</td><td class="">0</td><td class="">3</td><td class="negative">-3</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">15</td><td class="">4</td><td class="">14</td><td class="">80.78%</td><td class="">0.00</td><td class="">146.35</td><td class="">12</td><td class="">0.690</td><td class="">5</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">15</td><td class="">4</td><td class="">14</td><td class="">76.22%</td><td class="negative">-4.56</td><td class="">165.12</td><td class="">12</td><td class="">0.674</td><td class="">9</td><td class="">0</td><td class="">4</td><td class="negative">-4</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">15</td><td class="">4</td><td class="">14</td><td class="">80.37%</td><td class="negative">-0.40</td><td class="">147.00</td><td class="">12</td><td class="">0.688</td><td class="">5</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">15</td><td class="">4</td><td class="">14</td><td class="">75.81%</td><td class="negative">-4.97</td><td class="">165.76</td><td class="">12</td><td class="">0.672</td><td class="">8</td><td class="">0</td><td class="">3</td><td class="negative">-3</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">9</td><td class="">10</td><td class="">8</td><td class="">90.09%</td><td class="">0.00</td><td class="">37.15</td><td class="">8</td><td class="">0.766</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">9</td><td class="">10</td><td class="">8</td><td class="">78.07%</td><td class="negative">-12.03</td><td class="">118.83</td><td class="">8</td><td class="">0.700</td><td class="">5</td><td class="">0</td><td class="">4</td><td class="negative">-4</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">9</td><td class="">10</td><td class="">8</td><td class="">89.68%</td><td class="negative">-0.41</td><td class="">39.06</td><td class="">8</td><td class="">0.764</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">9</td><td class="">10</td><td class="">8</td><td class="">77.64%</td><td class="negative">-12.45</td><td class="">120.74</td><td class="">8</td><td class="">0.699</td><td class="">4</td><td class="">0</td><td class="">3</td><td class="negative">-3</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">6</td><td class="">13</td><td class="">6</td><td class="">90.65%</td><td class="">0.00</td><td class="">25.77</td><td class="">6</td><td class="">0.777</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">6</td><td class="">13</td><td class="">6</td><td class="">75.66%</td><td class="negative">-14.98</td><td class="">125.71</td><td class="">6</td><td class="">0.692</td><td class="">4</td><td class="">0</td><td class="">3</td><td class="negative">-3</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">6</td><td class="">13</td><td class="">6</td><td class="">90.65%</td><td class="">0.00</td><td class="">25.77</td><td class="">6</td><td class="">0.777</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">6</td><td class="">13</td><td class="">6</td><td class="">75.66%</td><td class="negative">-14.98</td><td class="">125.71</td><td class="">6</td><td class="">0.692</td><td class="">4</td><td class="">0</td><td class="">3</td><td class="negative">-3</td></tr>
+</tbody></table></div></section>
+<section id="PA4"><h2>PA4</h2><p>11 recordings   /   11 workbook totals   /   11 timing references   /   0 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.58%</td><td class="">0.00</td><td class="">44.66</td><td class="">11</td><td class="">0.875</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.64%</td><td class="positive">+0.06</td><td class="">45.81</td><td class="">11</td><td class="">0.867</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.82%</td><td class="positive">+0.24</td><td class="">43.51</td><td class="">11</td><td class="">0.875</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.86%</td><td class="positive">+0.28</td><td class="">44.65</td><td class="">11</td><td class="">0.867</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.58%</td><td class="">0.00</td><td class="">44.66</td><td class="">11</td><td class="">0.875</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.64%</td><td class="positive">+0.06</td><td class="">45.81</td><td class="">11</td><td class="">0.867</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.82%</td><td class="positive">+0.24</td><td class="">43.51</td><td class="">11</td><td class="">0.875</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.86%</td><td class="positive">+0.28</td><td class="">44.65</td><td class="">11</td><td class="">0.867</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.58%</td><td class="">0.00</td><td class="">44.66</td><td class="">11</td><td class="">0.875</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.64%</td><td class="positive">+0.06</td><td class="">45.81</td><td class="">11</td><td class="">0.867</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.82%</td><td class="positive">+0.24</td><td class="">43.51</td><td class="">11</td><td class="">0.875</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.86%</td><td class="positive">+0.28</td><td class="">44.65</td><td class="">11</td><td class="">0.867</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.58%</td><td class="">0.00</td><td class="">44.66</td><td class="">11</td><td class="">0.875</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.64%</td><td class="positive">+0.06</td><td class="">45.81</td><td class="">11</td><td class="">0.867</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.82%</td><td class="positive">+0.24</td><td class="">43.51</td><td class="">11</td><td class="">0.875</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">92.86%</td><td class="positive">+0.28</td><td class="">44.65</td><td class="">11</td><td class="">0.867</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+</tbody></table></div></section>
+<section id="PA5"><h2>PA5</h2><p>11 recordings   /   11 workbook totals   /   2 timing references   /   7 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">69.95%</td><td class="">0.00</td><td class="">149.30</td><td class="">2</td><td class="">0.822</td><td class="">7</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">70.05%</td><td class="positive">+0.09</td><td class="">152.89</td><td class="">2</td><td class="">0.829</td><td class="">7</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">72.26%</td><td class="positive">+2.31</td><td class="">135.43</td><td class="">2</td><td class="">0.824</td><td class="">6</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">72.28%</td><td class="positive">+2.33</td><td class="">139.02</td><td class="">2</td><td class="">0.830</td><td class="">6</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">7</td><td class="">4</td><td class="">7</td><td class="">70.82%</td><td class="">0.00</td><td class="">160.75</td><td class="">2</td><td class="">0.822</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">7</td><td class="">4</td><td class="">7</td><td class="">71.28%</td><td class="positive">+0.46</td><td class="">164.72</td><td class="">2</td><td class="">0.829</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">7</td><td class="">4</td><td class="">7</td><td class="">71.40%</td><td class="positive">+0.58</td><td class="">155.56</td><td class="">2</td><td class="">0.824</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">7</td><td class="">4</td><td class="">7</td><td class="">71.85%</td><td class="positive">+1.03</td><td class="">159.53</td><td class="">2</td><td class="">0.830</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">5</td><td class="">6</td><td class="">5</td><td class="">73.53%</td><td class="">0.00</td><td class="">175.50</td><td class="">2</td><td class="">0.822</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">5</td><td class="">6</td><td class="">5</td><td class="">74.33%</td><td class="positive">+0.80</td><td class="">180.73</td><td class="">2</td><td class="">0.829</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">5</td><td class="">6</td><td class="">5</td><td class="">73.65%</td><td class="positive">+0.13</td><td class="">172.82</td><td class="">2</td><td class="">0.824</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">5</td><td class="">6</td><td class="">5</td><td class="">74.44%</td><td class="positive">+0.91</td><td class="">178.04</td><td class="">2</td><td class="">0.830</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">2</td><td class="">9</td><td class="">2</td><td class="">88.87%</td><td class="">0.00</td><td class="">125.59</td><td class="">1</td><td class="">0.805</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">2</td><td class="">9</td><td class="">2</td><td class="">86.71%</td><td class="negative">-2.16</td><td class="">158.44</td><td class="">1</td><td class="">0.811</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">2</td><td class="">9</td><td class="">2</td><td class="">89.58%</td><td class="positive">+0.71</td><td class="">116.97</td><td class="">1</td><td class="">0.808</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">2</td><td class="">9</td><td class="">2</td><td class="">87.38%</td><td class="negative">-1.48</td><td class="">149.81</td><td class="">1</td><td class="">0.814</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+</tbody></table></div></section>
+<section id="PA6"><h2>PA6</h2><p>4 recordings   /   4 workbook totals   /   4 timing references   /   1 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">82.40%</td><td class="">0.00</td><td class="">98.37</td><td class="">4</td><td class="">0.786</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">80.63%</td><td class="negative">-1.77</td><td class="">110.30</td><td class="">4</td><td class="">0.786</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">82.73%</td><td class="positive">+0.33</td><td class="">93.74</td><td class="">4</td><td class="">0.788</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">80.92%</td><td class="negative">-1.47</td><td class="">105.66</td><td class="">4</td><td class="">0.787</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">82.40%</td><td class="">0.00</td><td class="">98.37</td><td class="">4</td><td class="">0.786</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">80.63%</td><td class="negative">-1.77</td><td class="">110.30</td><td class="">4</td><td class="">0.786</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">82.73%</td><td class="positive">+0.33</td><td class="">93.74</td><td class="">4</td><td class="">0.788</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">80.92%</td><td class="negative">-1.47</td><td class="">105.66</td><td class="">4</td><td class="">0.787</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">82.40%</td><td class="">0.00</td><td class="">98.37</td><td class="">4</td><td class="">0.786</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">80.63%</td><td class="negative">-1.77</td><td class="">110.30</td><td class="">4</td><td class="">0.786</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">82.73%</td><td class="positive">+0.33</td><td class="">93.74</td><td class="">4</td><td class="">0.788</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">4</td><td class="">0</td><td class="">4</td><td class="">80.92%</td><td class="negative">-1.47</td><td class="">105.66</td><td class="">4</td><td class="">0.787</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">3</td><td class="">1</td><td class="">3</td><td class="">95.40%</td><td class="">0.00</td><td class="">12.98</td><td class="">3</td><td class="">0.900</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">3</td><td class="">1</td><td class="">3</td><td class="">93.78%</td><td class="negative">-1.62</td><td class="">17.63</td><td class="">3</td><td class="">0.891</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">3</td><td class="">1</td><td class="">3</td><td class="">95.40%</td><td class="">0.00</td><td class="">12.98</td><td class="">3</td><td class="">0.900</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">3</td><td class="">1</td><td class="">3</td><td class="">93.78%</td><td class="negative">-1.62</td><td class="">17.63</td><td class="">3</td><td class="">0.891</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+</tbody></table></div></section>
+<section id="PA7"><h2>PA7</h2><p>11 recordings   /   11 workbook totals   /   8 timing references   /   6 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">76.08%</td><td class="">0.00</td><td class="">124.78</td><td class="">8</td><td class="">0.599</td><td class="">6</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">76.81%</td><td class="positive">+0.73</td><td class="">141.19</td><td class="">8</td><td class="">0.583</td><td class="">5</td><td class="">2</td><td class="">1</td><td class="positive">+1</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">76.73%</td><td class="positive">+0.65</td><td class="">117.78</td><td class="">8</td><td class="">0.601</td><td class="">6</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">11</td><td class="">0</td><td class="">11</td><td class="">77.53%</td><td class="positive">+1.45</td><td class="">133.65</td><td class="">8</td><td class="">0.584</td><td class="">5</td><td class="">2</td><td class="">1</td><td class="positive">+1</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">10</td><td class="">1</td><td class="">10</td><td class="">77.65%</td><td class="">0.00</td><td class="">114.83</td><td class="">7</td><td class="">0.605</td><td class="">5</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">10</td><td class="">1</td><td class="">10</td><td class="">78.93%</td><td class="positive">+1.28</td><td class="">128.10</td><td class="">7</td><td class="">0.589</td><td class="">4</td><td class="">2</td><td class="">1</td><td class="positive">+1</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">10</td><td class="">1</td><td class="">10</td><td class="">78.28%</td><td class="positive">+0.63</td><td class="">107.94</td><td class="">7</td><td class="">0.606</td><td class="">5</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">10</td><td class="">1</td><td class="">10</td><td class="">79.65%</td><td class="positive">+2.00</td><td class="">120.61</td><td class="">7</td><td class="">0.590</td><td class="">4</td><td class="">2</td><td class="">1</td><td class="positive">+1</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">10</td><td class="">1</td><td class="">10</td><td class="">77.65%</td><td class="">0.00</td><td class="">114.83</td><td class="">7</td><td class="">0.605</td><td class="">5</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">10</td><td class="">1</td><td class="">10</td><td class="">78.93%</td><td class="positive">+1.28</td><td class="">128.10</td><td class="">7</td><td class="">0.589</td><td class="">4</td><td class="">2</td><td class="">1</td><td class="positive">+1</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">10</td><td class="">1</td><td class="">10</td><td class="">78.28%</td><td class="positive">+0.63</td><td class="">107.94</td><td class="">7</td><td class="">0.606</td><td class="">5</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">10</td><td class="">1</td><td class="">10</td><td class="">79.65%</td><td class="positive">+2.00</td><td class="">120.61</td><td class="">7</td><td class="">0.590</td><td class="">4</td><td class="">2</td><td class="">1</td><td class="positive">+1</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">2</td><td class="">9</td><td class="">2</td><td class="">78.06%</td><td class="">0.00</td><td class="">68.75</td><td class="">2</td><td class="">0.534</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">2</td><td class="">9</td><td class="">2</td><td class="">92.49%</td><td class="positive">+14.43</td><td class="">23.98</td><td class="">2</td><td class="">0.539</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">2</td><td class="">9</td><td class="">2</td><td class="">77.80%</td><td class="negative">-0.26</td><td class="">69.57</td><td class="">2</td><td class="">0.535</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">2</td><td class="">9</td><td class="">2</td><td class="">92.23%</td><td class="positive">+14.17</td><td class="">24.80</td><td class="">2</td><td class="">0.540</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+</tbody></table></div></section>
+<section id="PA8"><h2>PA8</h2><p>14 recordings   /   14 workbook totals   /   14 timing references   /   4 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">14</td><td class="">0</td><td class="">14</td><td class="">82.32%</td><td class="">0.00</td><td class="">101.89</td><td class="">14</td><td class="">0.701</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">14</td><td class="">0</td><td class="">14</td><td class="">83.05%</td><td class="positive">+0.73</td><td class="">103.90</td><td class="">14</td><td class="">0.717</td><td class="">3</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">14</td><td class="">0</td><td class="">14</td><td class="">83.72%</td><td class="positive">+1.40</td><td class="">94.45</td><td class="">14</td><td class="">0.699</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">14</td><td class="">0</td><td class="">14</td><td class="">84.51%</td><td class="positive">+2.20</td><td class="">96.26</td><td class="">14</td><td class="">0.715</td><td class="">3</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">12</td><td class="">2</td><td class="">12</td><td class="">80.88%</td><td class="">0.00</td><td class="">112.41</td><td class="">12</td><td class="">0.678</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">12</td><td class="">2</td><td class="">12</td><td class="">81.73%</td><td class="positive">+0.85</td><td class="">114.76</td><td class="">12</td><td class="">0.696</td><td class="">3</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">12</td><td class="">2</td><td class="">12</td><td class="">81.04%</td><td class="positive">+0.15</td><td class="">110.04</td><td class="">12</td><td class="">0.679</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">12</td><td class="">2</td><td class="">12</td><td class="">81.96%</td><td class="positive">+1.08</td><td class="">112.15</td><td class="">12</td><td class="">0.697</td><td class="">3</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">12</td><td class="">2</td><td class="">12</td><td class="">80.88%</td><td class="">0.00</td><td class="">112.41</td><td class="">12</td><td class="">0.678</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">12</td><td class="">2</td><td class="">12</td><td class="">81.73%</td><td class="positive">+0.85</td><td class="">114.76</td><td class="">12</td><td class="">0.696</td><td class="">3</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">12</td><td class="">2</td><td class="">12</td><td class="">81.04%</td><td class="positive">+0.15</td><td class="">110.04</td><td class="">12</td><td class="">0.679</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">12</td><td class="">2</td><td class="">12</td><td class="">81.96%</td><td class="positive">+1.08</td><td class="">112.15</td><td class="">12</td><td class="">0.697</td><td class="">3</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">9</td><td class="">5</td><td class="">9</td><td class="">88.48%</td><td class="">0.00</td><td class="">60.94</td><td class="">9</td><td class="">0.778</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">9</td><td class="">5</td><td class="">9</td><td class="">88.78%</td><td class="positive">+0.30</td><td class="">60.82</td><td class="">9</td><td class="">0.781</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">9</td><td class="">5</td><td class="">9</td><td class="">88.49%</td><td class="">0.00</td><td class="">60.74</td><td class="">9</td><td class="">0.779</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">9</td><td class="">5</td><td class="">9</td><td class="">88.78%</td><td class="positive">+0.29</td><td class="">60.62</td><td class="">9</td><td class="">0.782</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+</tbody></table></div></section>
+<section id="PA9"><h2>PA9</h2><p>6 recordings   /   6 workbook totals   /   6 timing references   /   0 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">89.01%</td><td class="">0.00</td><td class="">38.63</td><td class="">6</td><td class="">0.817</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">88.86%</td><td class="negative">-0.15</td><td class="">39.09</td><td class="">6</td><td class="">0.819</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">89.01%</td><td class="">0.00</td><td class="">38.63</td><td class="">6</td><td class="">0.817</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">88.86%</td><td class="negative">-0.15</td><td class="">39.09</td><td class="">6</td><td class="">0.819</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">89.01%</td><td class="">0.00</td><td class="">38.63</td><td class="">6</td><td class="">0.817</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">88.86%</td><td class="negative">-0.15</td><td class="">39.09</td><td class="">6</td><td class="">0.819</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">89.01%</td><td class="">0.00</td><td class="">38.63</td><td class="">6</td><td class="">0.817</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">88.86%</td><td class="negative">-0.15</td><td class="">39.09</td><td class="">6</td><td class="">0.819</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">89.01%</td><td class="">0.00</td><td class="">38.63</td><td class="">6</td><td class="">0.817</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">88.86%</td><td class="negative">-0.15</td><td class="">39.09</td><td class="">6</td><td class="">0.819</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">89.01%</td><td class="">0.00</td><td class="">38.63</td><td class="">6</td><td class="">0.817</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">88.86%</td><td class="negative">-0.15</td><td class="">39.09</td><td class="">6</td><td class="">0.819</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">89.01%</td><td class="">0.00</td><td class="">38.63</td><td class="">6</td><td class="">0.817</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">88.86%</td><td class="negative">-0.15</td><td class="">39.09</td><td class="">6</td><td class="">0.819</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">89.01%</td><td class="">0.00</td><td class="">38.63</td><td class="">6</td><td class="">0.817</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">6</td><td class="">0</td><td class="">6</td><td class="">88.86%</td><td class="negative">-0.15</td><td class="">39.09</td><td class="">6</td><td class="">0.819</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+</tbody></table></div></section>
+<section id="PA10"><h2>PA10</h2><p>7 recordings   /   7 workbook totals   /   7 timing references   /   2 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">7</td><td class="">0</td><td class="">7</td><td class="">80.92%</td><td class="">0.00</td><td class="">197.08</td><td class="">7</td><td class="">0.572</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">7</td><td class="">0</td><td class="">7</td><td class="">86.16%</td><td class="positive">+5.23</td><td class="">145.65</td><td class="">7</td><td class="">0.583</td><td class="">3</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">7</td><td class="">0</td><td class="">7</td><td class="">79.83%</td><td class="negative">-1.09</td><td class="">205.12</td><td class="">7</td><td class="">0.574</td><td class="">3</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">7</td><td class="">0</td><td class="">7</td><td class="">86.89%</td><td class="positive">+5.96</td><td class="">139.71</td><td class="">7</td><td class="">0.585</td><td class="">3</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">7</td><td class="">0</td><td class="">7</td><td class="">80.92%</td><td class="">0.00</td><td class="">197.08</td><td class="">7</td><td class="">0.572</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">7</td><td class="">0</td><td class="">7</td><td class="">86.16%</td><td class="positive">+5.23</td><td class="">145.65</td><td class="">7</td><td class="">0.583</td><td class="">3</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">7</td><td class="">0</td><td class="">7</td><td class="">79.83%</td><td class="negative">-1.09</td><td class="">205.12</td><td class="">7</td><td class="">0.574</td><td class="">3</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">7</td><td class="">0</td><td class="">7</td><td class="">86.89%</td><td class="positive">+5.96</td><td class="">139.71</td><td class="">7</td><td class="">0.585</td><td class="">3</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">5</td><td class="">2</td><td class="">5</td><td class="">86.74%</td><td class="">0.00</td><td class="">149.16</td><td class="">5</td><td class="">0.660</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">5</td><td class="">2</td><td class="">5</td><td class="">86.74%</td><td class="">0.00</td><td class="">143.71</td><td class="">5</td><td class="">0.633</td><td class="">2</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">5</td><td class="">2</td><td class="">5</td><td class="">86.68%</td><td class="negative">-0.06</td><td class="">151.51</td><td class="">5</td><td class="">0.660</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">5</td><td class="">2</td><td class="">5</td><td class="">87.06%</td><td class="positive">+0.32</td><td class="">139.98</td><td class="">5</td><td class="">0.633</td><td class="">2</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">2</td><td class="">5</td><td class="">2</td><td class="">92.66%</td><td class="">0.00</td><td class="">95.11</td><td class="">2</td><td class="">0.683</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">2</td><td class="">5</td><td class="">2</td><td class="">94.51%</td><td class="positive">+1.85</td><td class="">62.08</td><td class="">2</td><td class="">0.665</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">2</td><td class="">5</td><td class="">2</td><td class="">92.77%</td><td class="positive">+0.10</td><td class="">97.77</td><td class="">2</td><td class="">0.683</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">2</td><td class="">5</td><td class="">2</td><td class="">95.32%</td><td class="positive">+2.66</td><td class="">53.12</td><td class="">2</td><td class="">0.666</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+</tbody></table></div></section>
+<section id="PA11"><h2>PA11</h2><p>23 recordings   /   23 workbook totals   /   22 timing references   /   2 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">23</td><td class="">0</td><td class="">23</td><td class="">93.52%</td><td class="">0.00</td><td class="">28.27</td><td class="">22</td><td class="">0.847</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">23</td><td class="">0</td><td class="">23</td><td class="">92.92%</td><td class="negative">-0.60</td><td class="">31.09</td><td class="">22</td><td class="">0.834</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">23</td><td class="">0</td><td class="">23</td><td class="">93.36%</td><td class="negative">-0.16</td><td class="">28.86</td><td class="">22</td><td class="">0.848</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">23</td><td class="">0</td><td class="">23</td><td class="">93.11%</td><td class="negative">-0.41</td><td class="">30.30</td><td class="">22</td><td class="">0.835</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">22</td><td class="">1</td><td class="">22</td><td class="">93.26%</td><td class="">0.00</td><td class="">29.53</td><td class="">21</td><td class="">0.844</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">22</td><td class="">1</td><td class="">22</td><td class="">92.77%</td><td class="negative">-0.49</td><td class="">32.41</td><td class="">21</td><td class="">0.829</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">22</td><td class="">1</td><td class="">22</td><td class="">93.09%</td><td class="negative">-0.17</td><td class="">30.15</td><td class="">21</td><td class="">0.844</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">22</td><td class="">1</td><td class="">22</td><td class="">92.97%</td><td class="negative">-0.29</td><td class="">31.59</td><td class="">21</td><td class="">0.830</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">22</td><td class="">1</td><td class="">22</td><td class="">93.26%</td><td class="">0.00</td><td class="">29.53</td><td class="">21</td><td class="">0.844</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">22</td><td class="">1</td><td class="">22</td><td class="">92.77%</td><td class="negative">-0.49</td><td class="">32.41</td><td class="">21</td><td class="">0.829</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">22</td><td class="">1</td><td class="">22</td><td class="">93.09%</td><td class="negative">-0.17</td><td class="">30.15</td><td class="">21</td><td class="">0.844</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">22</td><td class="">1</td><td class="">22</td><td class="">92.97%</td><td class="negative">-0.29</td><td class="">31.59</td><td class="">21</td><td class="">0.830</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">21</td><td class="">2</td><td class="">21</td><td class="">92.98%</td><td class="">0.00</td><td class="">30.91</td><td class="">20</td><td class="">0.844</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">21</td><td class="">2</td><td class="">21</td><td class="">92.59%</td><td class="negative">-0.39</td><td class="">33.81</td><td class="">20</td><td class="">0.829</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">21</td><td class="">2</td><td class="">21</td><td class="">92.80%</td><td class="negative">-0.18</td><td class="">31.55</td><td class="">20</td><td class="">0.845</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">21</td><td class="">2</td><td class="">21</td><td class="">92.80%</td><td class="negative">-0.18</td><td class="">32.95</td><td class="">20</td><td class="">0.830</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+</tbody></table></div></section>
+<section id="PA12"><h2>PA12</h2><p>10 recordings   /   10 workbook totals   /   10 timing references   /   2 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">82.93%</td><td class="">0.00</td><td class="">151.35</td><td class="">10</td><td class="">0.761</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">80.21%</td><td class="negative">-2.72</td><td class="">182.12</td><td class="">10</td><td class="">0.753</td><td class="">4</td><td class="">1</td><td class="">3</td><td class="negative">-2</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">83.37%</td><td class="positive">+0.44</td><td class="">144.68</td><td class="">10</td><td class="">0.762</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">80.61%</td><td class="negative">-2.32</td><td class="">175.45</td><td class="">10</td><td class="">0.754</td><td class="">4</td><td class="">1</td><td class="">3</td><td class="negative">-2</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">82.93%</td><td class="">0.00</td><td class="">151.35</td><td class="">10</td><td class="">0.761</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">80.21%</td><td class="negative">-2.72</td><td class="">182.12</td><td class="">10</td><td class="">0.753</td><td class="">4</td><td class="">1</td><td class="">3</td><td class="negative">-2</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">83.37%</td><td class="positive">+0.44</td><td class="">144.68</td><td class="">10</td><td class="">0.762</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">80.61%</td><td class="negative">-2.32</td><td class="">175.45</td><td class="">10</td><td class="">0.754</td><td class="">4</td><td class="">1</td><td class="">3</td><td class="negative">-2</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">82.93%</td><td class="">0.00</td><td class="">151.35</td><td class="">10</td><td class="">0.761</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">80.21%</td><td class="negative">-2.72</td><td class="">182.12</td><td class="">10</td><td class="">0.753</td><td class="">4</td><td class="">1</td><td class="">3</td><td class="negative">-2</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">83.37%</td><td class="positive">+0.44</td><td class="">144.68</td><td class="">10</td><td class="">0.762</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">80.61%</td><td class="negative">-2.32</td><td class="">175.45</td><td class="">10</td><td class="">0.754</td><td class="">4</td><td class="">1</td><td class="">3</td><td class="negative">-2</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">82.93%</td><td class="">0.00</td><td class="">151.35</td><td class="">10</td><td class="">0.761</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">80.21%</td><td class="negative">-2.72</td><td class="">182.12</td><td class="">10</td><td class="">0.753</td><td class="">4</td><td class="">1</td><td class="">3</td><td class="negative">-2</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">83.37%</td><td class="positive">+0.44</td><td class="">144.68</td><td class="">10</td><td class="">0.762</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">10</td><td class="">0</td><td class="">10</td><td class="">80.61%</td><td class="negative">-2.32</td><td class="">175.45</td><td class="">10</td><td class="">0.754</td><td class="">4</td><td class="">1</td><td class="">3</td><td class="negative">-2</td></tr>
+</tbody></table></div></section>
+<section id="PA13"><h2>PA13</h2><p>12 recordings   /   12 workbook totals   /   12 timing references   /   5 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">12</td><td class="">0</td><td class="">12</td><td class="">85.57%</td><td class="">0.00</td><td class="">90.54</td><td class="">12</td><td class="">0.707</td><td class="">5</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">12</td><td class="">0</td><td class="">12</td><td class="">86.05%</td><td class="positive">+0.48</td><td class="">85.67</td><td class="">12</td><td class="">0.715</td><td class="">4</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">12</td><td class="">0</td><td class="">12</td><td class="">85.94%</td><td class="positive">+0.37</td><td class="">83.67</td><td class="">12</td><td class="">0.708</td><td class="">4</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">12</td><td class="">0</td><td class="">12</td><td class="">86.57%</td><td class="positive">+0.99</td><td class="">78.26</td><td class="">12</td><td class="">0.715</td><td class="">3</td><td class="">2</td><td class="">0</td><td class="positive">+2</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">11</td><td class="">1</td><td class="">11</td><td class="">87.52%</td><td class="">0.00</td><td class="">83.82</td><td class="">11</td><td class="">0.717</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">11</td><td class="">1</td><td class="">11</td><td class="">88.10%</td><td class="positive">+0.57</td><td class="">78.13</td><td class="">11</td><td class="">0.725</td><td class="">3</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">11</td><td class="">1</td><td class="">11</td><td class="">87.58%</td><td class="positive">+0.06</td><td class="">78.62</td><td class="">11</td><td class="">0.717</td><td class="">3</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">11</td><td class="">1</td><td class="">11</td><td class="">88.32%</td><td class="positive">+0.80</td><td class="">72.35</td><td class="">11</td><td class="">0.725</td><td class="">2</td><td class="">2</td><td class="">0</td><td class="positive">+2</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">7</td><td class="">5</td><td class="">7</td><td class="">88.89%</td><td class="">0.00</td><td class="">84.34</td><td class="">7</td><td class="">0.744</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">7</td><td class="">5</td><td class="">7</td><td class="">88.47%</td><td class="negative">-0.42</td><td class="">86.59</td><td class="">7</td><td class="">0.749</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">7</td><td class="">5</td><td class="">7</td><td class="">89.16%</td><td class="positive">+0.27</td><td class="">74.38</td><td class="">7</td><td class="">0.743</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">7</td><td class="">5</td><td class="">7</td><td class="">89.03%</td><td class="positive">+0.14</td><td class="">75.71</td><td class="">7</td><td class="">0.748</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="positive">+1</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">2</td><td class="">10</td><td class="">2</td><td class="">92.17%</td><td class="">0.00</td><td class="">27.16</td><td class="">2</td><td class="">0.786</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">2</td><td class="">10</td><td class="">2</td><td class="">92.26%</td><td class="positive">+0.10</td><td class="">27.48</td><td class="">2</td><td class="">0.790</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">2</td><td class="">10</td><td class="">2</td><td class="">92.26%</td><td class="positive">+0.09</td><td class="">25.84</td><td class="">2</td><td class="">0.782</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">2</td><td class="">10</td><td class="">2</td><td class="">92.34%</td><td class="positive">+0.18</td><td class="">26.16</td><td class="">2</td><td class="">0.786</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+</tbody></table></div></section>
+<section id="PA14"><h2>PA14</h2><p>9 recordings   /   9 workbook totals   /   9 timing references   /   2 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">82.03%</td><td class="">0.00</td><td class="">146.79</td><td class="">9</td><td class="">0.722</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">78.86%</td><td class="negative">-3.17</td><td class="">226.99</td><td class="">9</td><td class="">0.720</td><td class="">4</td><td class="">0</td><td class="">2</td><td class="negative">-2</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">82.00%</td><td class="negative">-0.03</td><td class="">139.51</td><td class="">9</td><td class="">0.721</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">78.76%</td><td class="negative">-3.27</td><td class="">219.71</td><td class="">9</td><td class="">0.719</td><td class="">4</td><td class="">0</td><td class="">2</td><td class="negative">-2</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">80.66%</td><td class="">0.00</td><td class="">164.21</td><td class="">8</td><td class="">0.711</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">76.85%</td><td class="negative">-3.81</td><td class="">254.70</td><td class="">8</td><td class="">0.708</td><td class="">4</td><td class="">0</td><td class="">2</td><td class="negative">-2</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">80.62%</td><td class="negative">-0.04</td><td class="">156.01</td><td class="">8</td><td class="">0.710</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">76.74%</td><td class="negative">-3.92</td><td class="">246.50</td><td class="">8</td><td class="">0.708</td><td class="">4</td><td class="">0</td><td class="">2</td><td class="negative">-2</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">91.81%</td><td class="">0.00</td><td class="">122.35</td><td class="">5</td><td class="">0.790</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">82.78%</td><td class="negative">-9.03</td><td class="">270.31</td><td class="">5</td><td class="">0.764</td><td class="">2</td><td class="">0</td><td class="">2</td><td class="negative">-2</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">92.08%</td><td class="positive">+0.27</td><td class="">117.05</td><td class="">5</td><td class="">0.790</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">82.98%</td><td class="negative">-8.84</td><td class="">265.01</td><td class="">5</td><td class="">0.765</td><td class="">2</td><td class="">0</td><td class="">2</td><td class="negative">-2</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">91.81%</td><td class="">0.00</td><td class="">122.35</td><td class="">5</td><td class="">0.790</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">82.78%</td><td class="negative">-9.03</td><td class="">270.31</td><td class="">5</td><td class="">0.764</td><td class="">2</td><td class="">0</td><td class="">2</td><td class="negative">-2</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">92.08%</td><td class="positive">+0.27</td><td class="">117.05</td><td class="">5</td><td class="">0.790</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">5</td><td class="">4</td><td class="">5</td><td class="">82.98%</td><td class="negative">-8.84</td><td class="">265.01</td><td class="">5</td><td class="">0.765</td><td class="">2</td><td class="">0</td><td class="">2</td><td class="negative">-2</td></tr>
+</tbody></table></div></section>
+<section id="PA15"><h2>PA15</h2><p>9 recordings   /   9 workbook totals   /   9 timing references   /   3 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">77.95%</td><td class="">0.00</td><td class="">123.43</td><td class="">9</td><td class="">0.756</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">83.44%</td><td class="positive">+5.49</td><td class="">91.28</td><td class="">9</td><td class="">0.815</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">77.97%</td><td class="positive">+0.02</td><td class="">123.18</td><td class="">9</td><td class="">0.756</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">83.46%</td><td class="positive">+5.51</td><td class="">91.03</td><td class="">9</td><td class="">0.815</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">77.95%</td><td class="">0.00</td><td class="">123.43</td><td class="">9</td><td class="">0.756</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">83.44%</td><td class="positive">+5.49</td><td class="">91.28</td><td class="">9</td><td class="">0.815</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">77.97%</td><td class="positive">+0.02</td><td class="">123.18</td><td class="">9</td><td class="">0.756</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">83.46%</td><td class="positive">+5.51</td><td class="">91.03</td><td class="">9</td><td class="">0.815</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">77.95%</td><td class="">0.00</td><td class="">123.43</td><td class="">9</td><td class="">0.756</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">83.44%</td><td class="positive">+5.49</td><td class="">91.28</td><td class="">9</td><td class="">0.815</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">77.97%</td><td class="positive">+0.02</td><td class="">123.18</td><td class="">9</td><td class="">0.756</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">83.46%</td><td class="positive">+5.51</td><td class="">91.03</td><td class="">9</td><td class="">0.815</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">1</td><td class="">8</td><td class="">1</td><td class="">90.06%</td><td class="">0.00</td><td class="">42.38</td><td class="">1</td><td class="">0.898</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">1</td><td class="">8</td><td class="">1</td><td class="">90.06%</td><td class="">0.00</td><td class="">42.38</td><td class="">1</td><td class="">0.898</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">1</td><td class="">8</td><td class="">1</td><td class="">89.54%</td><td class="negative">-0.51</td><td class="">44.56</td><td class="">1</td><td class="">0.897</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">1</td><td class="">8</td><td class="">1</td><td class="">89.54%</td><td class="negative">-0.51</td><td class="">44.56</td><td class="">1</td><td class="">0.897</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+</tbody></table></div></section>
+<section id="PA16"><h2>PA16</h2><p>19 recordings   /   19 workbook totals   /   19 timing references   /   8 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">19</td><td class="">0</td><td class="">19</td><td class="">73.21%</td><td class="">0.00</td><td class="">108.56</td><td class="">19</td><td class="">0.670</td><td class="">8</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">19</td><td class="">0</td><td class="">19</td><td class="">75.42%</td><td class="positive">+2.21</td><td class="">91.23</td><td class="">19</td><td class="">0.692</td><td class="">9</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">19</td><td class="">0</td><td class="">19</td><td class="">73.51%</td><td class="positive">+0.30</td><td class="">107.69</td><td class="">19</td><td class="">0.674</td><td class="">9</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">19</td><td class="">0</td><td class="">19</td><td class="">76.11%</td><td class="positive">+2.90</td><td class="">89.89</td><td class="">19</td><td class="">0.696</td><td class="">9</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">14</td><td class="">5</td><td class="">14</td><td class="">71.37%</td><td class="">0.00</td><td class="">127.18</td><td class="">14</td><td class="">0.664</td><td class="">6</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">14</td><td class="">5</td><td class="">14</td><td class="">74.31%</td><td class="positive">+2.93</td><td class="">103.88</td><td class="">14</td><td class="">0.689</td><td class="">7</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">14</td><td class="">5</td><td class="">14</td><td class="">71.43%</td><td class="positive">+0.05</td><td class="">129.46</td><td class="">14</td><td class="">0.665</td><td class="">7</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">14</td><td class="">5</td><td class="">14</td><td class="">74.33%</td><td class="positive">+2.95</td><td class="">106.16</td><td class="">14</td><td class="">0.691</td><td class="">7</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">11</td><td class="">8</td><td class="">11</td><td class="">76.72%</td><td class="">0.00</td><td class="">115.33</td><td class="">11</td><td class="">0.716</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">11</td><td class="">8</td><td class="">11</td><td class="">78.28%</td><td class="positive">+1.56</td><td class="">93.90</td><td class="">11</td><td class="">0.728</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">11</td><td class="">8</td><td class="">11</td><td class="">76.79%</td><td class="positive">+0.07</td><td class="">118.23</td><td class="">11</td><td class="">0.718</td><td class="">5</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">11</td><td class="">8</td><td class="">11</td><td class="">78.31%</td><td class="positive">+1.59</td><td class="">96.80</td><td class="">11</td><td class="">0.730</td><td class="">4</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">8</td><td class="">11</td><td class="">8</td><td class="">77.77%</td><td class="">0.00</td><td class="">135.73</td><td class="">8</td><td class="">0.729</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">8</td><td class="">11</td><td class="">8</td><td class="">79.96%</td><td class="positive">+2.19</td><td class="">105.90</td><td class="">8</td><td class="">0.746</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">8</td><td class="">11</td><td class="">8</td><td class="">77.66%</td><td class="negative">-0.12</td><td class="">140.67</td><td class="">8</td><td class="">0.731</td><td class="">4</td><td class="">0</td><td class="">1</td><td class="negative">-1</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">8</td><td class="">11</td><td class="">8</td><td class="">79.79%</td><td class="positive">+2.02</td><td class="">110.84</td><td class="">8</td><td class="">0.747</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+</tbody></table></div></section>
+<section id="PA18"><h2>PA18</h2><p>9 recordings   /   9 workbook totals   /   9 timing references   /   3 below 80% at baseline</p><div class="scroller"><table><thead><tr>
+<th scope="col">Retention</th>
+<th scope="col">Method</th>
+<th scope="col">Kept</th>
+<th scope="col">Flags</th>
+<th scope="col">Dur. n</th>
+<th scope="col">Accuracy</th>
+<th scope="col">Δ pp</th>
+<th scope="col">MAE (s)</th>
+<th scope="col">F1 n</th>
+<th scope="col">Mean F1</th>
+<th scope="col">Below 80%</th>
+<th scope="col">Fixed</th>
+<th scope="col">New</th>
+<th scope="col">Net fewer</th>
+</tr></thead><tbody>
+<tr><td class="">Ungated</td><td class="">Baseline</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">79.75%</td><td class="">0.00</td><td class="">66.02</td><td class="">9</td><td class="">0.767</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Recovery</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">82.46%</td><td class="positive">+2.71</td><td class="">60.65</td><td class="">9</td><td class="">0.786</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Removal</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">79.88%</td><td class="positive">+0.13</td><td class="">64.84</td><td class="">9</td><td class="">0.767</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">Ungated</td><td class="">Combined</td><td class="">9</td><td class="">0</td><td class="">9</td><td class="">82.58%</td><td class="positive">+2.83</td><td class="">59.47</td><td class="">9</td><td class="">0.786</td><td class="">3</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Baseline</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">86.30%</td><td class="">0.00</td><td class="">53.50</td><td class="">8</td><td class="">0.811</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Recovery</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">87.99%</td><td class="positive">+1.69</td><td class="">50.57</td><td class="">8</td><td class="">0.820</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Removal</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">86.44%</td><td class="positive">+0.14</td><td class="">52.17</td><td class="">8</td><td class="">0.811</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">90%</td><td class="">Combined</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">88.13%</td><td class="positive">+1.82</td><td class="">49.24</td><td class="">8</td><td class="">0.820</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Baseline</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">86.30%</td><td class="">0.00</td><td class="">53.50</td><td class="">8</td><td class="">0.811</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Recovery</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">87.99%</td><td class="positive">+1.69</td><td class="">50.57</td><td class="">8</td><td class="">0.820</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Removal</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">86.44%</td><td class="positive">+0.14</td><td class="">52.17</td><td class="">8</td><td class="">0.811</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">80%</td><td class="">Combined</td><td class="">8</td><td class="">1</td><td class="">8</td><td class="">88.13%</td><td class="positive">+1.82</td><td class="">49.24</td><td class="">8</td><td class="">0.820</td><td class="">2</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Baseline</td><td class="">7</td><td class="">2</td><td class="">7</td><td class="">87.44%</td><td class="">0.00</td><td class="">54.67</td><td class="">7</td><td class="">0.816</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Recovery</td><td class="">7</td><td class="">2</td><td class="">7</td><td class="">89.37%</td><td class="positive">+1.93</td><td class="">51.32</td><td class="">7</td><td class="">0.828</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Removal</td><td class="">7</td><td class="">2</td><td class="">7</td><td class="">87.60%</td><td class="positive">+0.16</td><td class="">53.15</td><td class="">7</td><td class="">0.817</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+<tr><td class="">60%</td><td class="">Combined</td><td class="">7</td><td class="">2</td><td class="">7</td><td class="">89.53%</td><td class="positive">+2.09</td><td class="">49.80</td><td class="">7</td><td class="">0.828</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td></tr>
+</tbody></table></div></section>
+<aside><h2>Reading the results</h2><p><b>Retention</b> &nbsp; Each target applies to all 221 recordings together. All four methods keep exactly the same recordings at each setting.</p><p><b>Methods</b> &nbsp; Baseline uses the original target. Recovery adds non-target windows at cosine ≥0.41. Removal drops target windows at ≤0.21. Combined applies both.</p><p><b>Duration</b> &nbsp; Accuracy and speaking-time MAE use the retained workbook “new labelling” totals (Dur. n). Accuracy averages 100 × shorter / longer duration per recording.</p><p><b>Timing</b> &nbsp; F1 uses retained, unambiguous new_label timing references (F1 n). The shared opening is included. Each mean excludes missing scores.</p><p><b>Changes</b> &nbsp; Δ pp is the mean accuracy change in percentage points from the baseline at the same retention. Below 80% counts retained recordings under that cutoff.</p><p><b>Failures</b> &nbsp; Fixed counts scores moving from below 80% to at least 80%. New counts the reverse. Net fewer equals fixed minus new. All three compare retained recordings only.</p></aside>
+<footer>Timeline-disagreement gates from the original study &nbsp; / &nbsp; Segment decisions frozen before evaluation</footer>
+<script>
+const pick=document.getElementById('pa');
+function activate(){const id=location.hash.substring(1);pick.value=Array.from(pick.options).some(o=>o.value===id)?id:'All';
+document.querySelectorAll('section').forEach(s=>s.hidden=(s.id!==pick.value))}
+pick.addEventListener('change',()=>{history.replaceState(null,'','#'+pick.value);activate()});
+window.addEventListener('hashchange',activate);activate()
+</script></main></body></html>
