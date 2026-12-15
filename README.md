@@ -329,6 +329,78 @@ counts. Use `evaluated_recordings.csv` for individual results. Inspect
 the underlying scores. Each cohort and method also has its own decisions
 and screening tables. Keep these study outputs private.
 
+### Verify individual segments with CAM++ on the Windows GPU
+
+Use the lab computer's existing Python environment, the original WAVs and
+the completed timeline-disagreement study. The baseline folder must contain
+both `decisions.json` and `cache-v1`. The experiment reads the original
+Pyannote turns, WebRTC VAD, enrollment source and target selection. It keeps
+the original 90%, 80% and 60% retention masks identical for all four variants.
+
+From the repository root in VS Code PowerShell, update the paths if needed.
+A separate output folder keeps previous study runs intact.
+
+```powershell
+$py = ".\.venv-study-gpu\Scripts\python.exe"
+$script = "scripts/compare_study_segments.py"
+$base = ".\study_out_timeline_934da8a"
+$out = ".\study_out_segments"
+& $py -m pip install "openpyxl>=3.1,<4"
+if ($LASTEXITCODE) { throw "Excel dependency installation failed" }
+& $py $script check --data-root data --baseline $base
+if ($LASTEXITCODE) { throw "Check the baseline and WAV inventory" }
+& $py $script run --data-root data --baseline $base --out $out
+if ($LASTEXITCODE) { throw "Resume run after resolving the error" }
+& $py $script evaluate --data-root data --out $out
+if ($LASTEXITCODE) { throw "Check evaluation references" }
+Import-Csv "$out\comparison.csv" | Where-Object { $_.participant -eq "All" } |
+    Format-Table variant, setting, retained, duration_scored, mean_duration_accuracy_pct, mae_seconds, timing_scored, mean_f1, below_80_retained, fixed_retained, new_failures_retained
+```
+
+`check` verifies WAV hashes, shared enrollment, cached target times and
+original gate decisions before any GPU work. `run` repeats the checks, then
+loads CAM++ on CUDA as needed. To use local weights, pass `--cam-model`
+with the CAM++ model directory on `run`. Pyannote and the auxiliary model
+are never rerun. Completed recordings resume from `window-cache`. Use a
+fresh output folder if replacing the model weights at the same path.
+
+| Variant | Change to the original timeline |
+| --- | --- |
+| `baseline` | Keep the original target timeline |
+| `recovery` | Add non-target windows with enrollment cosine ≥0.41 |
+| `removal` | Remove target windows with enrollment cosine ≤0.21 |
+| `combined` | Apply both edits to the baseline |
+
+The shared opening stays unchanged and contributes to evaluation. After
+the opening, only single-speaker spans of at least 1.5 seconds qualify.
+All clusters are considered, including small clusters that were ineligible
+for the initial target selection. Longer spans are split evenly into windows
+of at most 5 seconds. WebRTC speech must cover at least 80% of each window.
+Short, overlapping, weakly supported and uncertain portions keep their original
+assignment. If no target was selected, recovery can still add speech, and
+the original unranked recording remains flagged. Each eligible window is
+embedded once. The experimental cutoffs leave a margin of 0.10 on either
+side of 0.31. The options `--recover-at` and `--remove-at` on `run` reuse
+cached scores. Preserve the initial comparison and evaluate any tuned
+settings on separate participants.
+
+Only `evaluate` reads references, after `segment_decisions.json` is saved.
+It matches the recording ID in column B and the `new labelling` seconds
+on each `comparison` sheet in `PA<number>_comparison.xlsx`. For PA7 use
+`PA7_comparison_2.xlsx`. Pass `--reference-root` to `evaluate` if the
+workbooks are stored outside `data`. Duration accuracy is 100 times the
+shorter duration divided by the longer. MAE uses the same workbook totals.
+F1 uses unambiguous `new_label` timing CSVs independently. The original
+study has 221 recordings, 220 duration references and 179 timing scores.
+Check both counts before comparing runs.
+
+Read `comparison.csv` for pooled and participant summaries. Compare ungated
+variants first, then compare matched retained sets. A failure has duration
+accuracy below 80%. Fixed and new failures count transitions across 80% in
+the retained set relative to baseline. Flags and captured failures use the
+original gate decisions and each variant's own errors. Keep the individual
+`evaluated_recordings.csv`, cached scores and timelines private.
+
 ### Reliability Gates
 
 `ams gate` checks an estimated target-speaker timeline from audio-only model

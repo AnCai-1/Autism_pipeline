@@ -226,6 +226,39 @@ def accuracy_screening(rows, kept, accuracy_floor):
                 unscored_flagged=len(flagged) - len(flagged_scores))
 
 
+def timing_labels(groups):
+    labels = defaultdict(list)
+    for name, files in groups.items():
+        folder = files[0].parent.parent / "new_label"
+        if folder.is_dir():
+            for path in folder.iterdir():
+                if path.suffix.lower() == ".csv":
+                    labels[name, canonical(path.stem)].append(path)
+    return labels
+
+
+def score_timing(row, labels, *, prefer_exact=False):
+    matches = labels[row["participant"], canonical(row["recording_id"])]
+    if prefer_exact and len(matches) > 1:
+        exact = [p for p in matches if p.stem.casefold() == row["recording_id"].casefold()]
+        if len(exact) == 1:
+            matches = exact
+    if "primary_ranges" not in row or len(matches) != 1:
+        row["unscored_reason"] = ("No prediction" if "primary_ranges" not in row else
+                                  "No matching new_label" if not matches else "Ambiguous new_label")
+        return
+    try:
+        duration = row["duration_sec"]
+        reference = clip_ranges(parse_main_timeline_csv(matches[0]).ranges, 0, duration)
+        scores = score_main_timeline(reference, row["primary_ranges"], audio_duration_sec=duration)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        row["unscored_reason"] = str(exc)
+        return
+    if scores["f1"] is None and (scores["ref_main_sec"] or scores["hyp_main_sec"]):
+        scores["f1"] = 0.
+    row.update(scores)
+
+
 def evaluate(groups, out, accuracy_floor=80.0, *, prefer_exact=False):
     decisions = read_json(out / "decisions.json")
     rows = decisions["recordings"]
@@ -236,34 +269,10 @@ def evaluate(groups, out, accuracy_floor=80.0, *, prefer_exact=False):
     for row in rows:
         rank = row["risk_rank"]
         row.setdefault("keep_90", rank is not None and rank <= keep_90_count)
-    labels = defaultdict(list)
-    for name, files in groups.items():
-        folder = files[0].parent.parent / "new_label"
-        if folder.is_dir():
-            for path in folder.iterdir():
-                if path.suffix.lower() == ".csv":
-                    labels[name, canonical(path.stem)].append(path)
+    labels = timing_labels(groups)
     metrics = ["f1", "abs_speaking_time_error_sec", "duration_accuracy_pct"]
     for row in rows:
-        matches = labels[row["participant"], canonical(row["recording_id"])]
-        if prefer_exact and len(matches) > 1:
-            exact = [p for p in matches if p.stem.casefold() == row["recording_id"].casefold()]
-            if len(exact) == 1:
-                matches = exact
-        if "primary_ranges" not in row or len(matches) != 1:
-            row["unscored_reason"] = ("No prediction" if "primary_ranges" not in row else
-                                      "No matching new_label" if not matches else "Ambiguous new_label")
-            continue
-        try:
-            duration = row["duration_sec"]
-            reference = clip_ranges(parse_main_timeline_csv(matches[0]).ranges, 0, duration)
-            scores = score_main_timeline(reference, row["primary_ranges"], audio_duration_sec=duration)
-        except (OSError, ValueError, TypeError, KeyError) as exc:
-            row["unscored_reason"] = str(exc)
-            continue
-        if scores["f1"] is None and (scores["ref_main_sec"] or scores["hyp_main_sec"]):
-            scores["f1"] = 0.
-        row.update(scores)
+        score_timing(row, labels, prefer_exact=prefer_exact)
     save_csv(out / "evaluated_recordings.csv", rows, [
         "participant", "recording_id", "status", "target_seconds", "keep_90", "keep_80", "keep_60",
         "ref_main_sec", *metrics, "unscored_reason",

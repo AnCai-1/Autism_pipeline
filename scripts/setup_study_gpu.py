@@ -20,7 +20,7 @@ if __name__ == "__main__":
             "pytorch-metric-learning==2.9.0", "huggingface-hub==0.36.2",
             "setuptools<81", "modelscope==1.30.0", "librosa", "webrtcvad-wheels",
             "hydra-core", "tensorboardX", "kaldiio", "torch-complex", "addict",
-            "simplejson", "yapf", "sentencepiece", "jieba", "jaconv", "jamo", "editdistance")
+            "simplejson", "yapf", "openpyxl>=3.1,<4", "sentencepiece", "jieba", "jaconv", "jamo", "editdistance")
     # Use the Windows WebRTC wheel and the CAM++ inference dependencies above.
     install("--no-deps", "Resemblyzer==0.1.4", "funasr==1.3.1")
     subprocess.run([sys.executable, "-c",

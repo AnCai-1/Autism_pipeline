@@ -31,7 +31,7 @@ benchmark = [
   "webrtcvad>=2.0.10",
   "resemblyzer>=0.1.4",
 ]
-test = []
+test = ["openpyxl>=3.1,<4", "filelock>=3"]
 
 [project.scripts]
 ams = "ams.app.cli:app"
