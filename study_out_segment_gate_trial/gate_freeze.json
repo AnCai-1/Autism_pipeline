@@ -1,0 +1,21 @@
+{
+  "source": "508f3f4850b238440f8c3a28a37a4f7349a18e93b7ace44102464b732b3a9ee1",
+  "segment_decisions_sha256": "c9f1a8baadaa9dd41f689caf102f1593eacbd587f0d1e7420a92ab6ee55de9e4",
+  "rankings_sha256": "2b926905638e82bdd5b7ce4f693e8c79ae638d48fdfc304f7e6065c2dcbdd165",
+  "methods": [
+    "timeline",
+    "timeline_plus_edits",
+    "edits",
+    "recovery",
+    "removal"
+  ],
+  "budgets": {
+    "90": 198,
+    "80": 176,
+    "75": 165,
+    "60": 132
+  },
+  "recordings": 221,
+  "rankable": 220,
+  "participants": 18
+}

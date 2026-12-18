@@ -1,0 +1,43 @@
+﻿{
+  "repository": "AnCai-1/Autism_pipeline",
+  "branch": "study-results-2311e25",
+  "results_commit": "e8c595460b01b196e5ccfed05b8c8e8a46e83151",
+  "source_commit": "2311e251c3db6d74bc2352e51fca306e6f5ea290",
+  "selection_commit": "72d29b2d1eab1caec7d406bced167dfcff4062d5",
+  "branch_status": {
+    "study-results-2311e25": "identical",
+    "work": "identical",
+    "selection-results-720c81f": "identical"
+  },
+  "github_url": "https://github.com/AnCai-1/Autism_pipeline/tree/study-results-2311e25/study_out_segments",
+  "verified_utc": "2026-12-15 22:14:15 UTC",
+  "verified_files": {
+    "study_out_segments/analyze.py": "8ec7a44008bb28d3b6c8f79c4a0cec2a14863136",
+    "study_out_segments/comparison.csv": "d97c9a7b59fc3b7b7fdb216fd96d096c6882e32c",
+    "study_out_segments/overall.csv": "19016e4cf0cdea4ace673c232cdad8f2b97bebea",
+    "study_out_segments/per_participant.csv": "894e9adabbd4e977daeadecc992e0b7d640c40cb",
+    "study_out_segments/README.md": "277564ae7fd4cd6a3750b40e3aac4591c09f4c63",
+    "study_out_segments/report.html": "3d10bc40a38d817671d0f5da3909e2de3b77924b",
+    "study_out_segments/segment_report.xlsx": "07b499fb9a121abca8b1b1763d499d8b7b28fdd2",
+    "study_out_selection_label_accuracy/overall.csv": "7d02701297c4c422a0106e13a57f03e7dc761e93",
+    "study_out_selection_label_accuracy/per_participant.csv": "da4801e430e865304a60c073ee51700eb661ac7a",
+    "study_out_selection_label_accuracy/README.md": "0bfb98377ed9b008febe60ae61bc4e4cc7ad86b0",
+    "study_out_selection_label_accuracy/report.html": "ba16d342d6ec43b452da7912ffb46b5a4bb67d0d",
+    "study_out_selection_label_accuracy/selection_report.pdf": "3f6c4aad44b14da354211a2dc26422f54a08b599",
+    "study_out_selection_label_accuracy/speaker_changes.csv": "4b52207bcc17e364c710a9b107181c4dda596de5",
+    "study_out_selection_label_accuracy/thresholds.csv": "658d86ea8b271539c80d276e7b70747f00365341",
+    "study_out_selection/overall.csv": "a6bcd5e92fedd650c8219efb59fa46d0b92c80ca",
+    "study_out_selection/per_participant.csv": "771e6b4edc417ac69d92771dc79b6968f20e4ce0",
+    "study_out_selection/README.md": "ea9d06466408189aef6e103f71f51c882190e611",
+    "study_out_selection/report.html": "0d90f8d4ba7d4c5bd2ce68a6c78ba2f40eb19f65",
+    "study_out_selection/selection_report.pdf": "24639b994c5638314eb83cba056375be8ee23237",
+    "study_out_selection/speaker_changes.csv": "c012804cc3d52761e1b7fce542a4667187113a69",
+    "study_out_selection/thresholds.csv": "658d86ea8b271539c80d276e7b70747f00365341"
+  },
+  "verified_source": {
+    "scripts/compare_study_segments.py": "89c4198793f2478a1a41d9b85c281c73cae3b177",
+    "src/ams/benchmark/segment_report.py": "b1c51d0b5d76fbecc45868996023cae024eb4797",
+    "src/ams/benchmark/segment_verification.py": "1bc455b14a82be9938da4158c32308372a16a752",
+    "scripts/run_study_gating.py": "38c4889fce399ce8f5c5f7dd03dbc9b89935f54f"
+  }
+}

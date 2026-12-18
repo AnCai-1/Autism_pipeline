@@ -1,0 +1,68 @@
+{
+  "candidates": {
+    "SPEAKER_01": {
+      "considered_sec": 284.191875,
+      "cosine": 0.581047773361206,
+      "matched_sec": 197.3531249999968,
+      "natural_speech_sec": 294.70500000000345,
+      "turns_scored": 152
+    },
+    "SPEAKER_02": {
+      "considered_sec": 408.2187812499963,
+      "cosine": 0.19186867773532867,
+      "matched_sec": 0.0,
+      "natural_speech_sec": 451.7225312500009,
+      "turns_scored": 242
+    },
+    "SPEAKER_03": {
+      "considered_sec": 1273.3199999999965,
+      "cosine": 0.1672510951757431,
+      "matched_sec": 23.81062499999939,
+      "natural_speech_sec": 1361.8631250000035,
+      "turns_scored": 634
+    },
+    "SPEAKER_04": {
+      "considered_sec": 571.0162500000041,
+      "cosine": 0.20083819329738617,
+      "matched_sec": 15.086250000000064,
+      "natural_speech_sec": 621.4556249999997,
+      "turns_scored": 254
+    },
+    "SPEAKER_05": {
+      "considered_sec": 363.605625000003,
+      "cosine": 0.3215591609477997,
+      "matched_sec": 40.601249999998686,
+      "natural_speech_sec": 389.2893750000031,
+      "turns_scored": 170
+    },
+    "SPEAKER_06": {
+      "considered_sec": 294.62062499999615,
+      "cosine": 0.2961580157279968,
+      "matched_sec": 18.832500000000437,
+      "natural_speech_sec": 309.5212499999989,
+      "turns_scored": 149
+    }
+  },
+  "chosen": {
+    "current": "SPEAKER_01",
+    "matched_seconds": "SPEAKER_01",
+    "max_cosine": "SPEAKER_01",
+    "weighted": "SPEAKER_01"
+  },
+  "gaps": {
+    "SPEAKER_01": 0.6607558163001759
+  },
+  "key": {
+    "cosine_band": 0.1,
+    "enrollment_turns": "27513bbdfe7b22fc98f11bf98c0cc8bb3ce9a30450286f70aaea5906242941ac",
+    "match_threshold": 0.31,
+    "min_turn_sec": 0.5,
+    "model": "C:\\Users\\ac9t5\\.cache\\modelscope\\hub\\models\\iic\\speech_campplus_sv_zh-cn_16k-common",
+    "prediction": "58a9da2e407b5fb6d715690805649be28b369d878c0843928cb1d139ce6f185a",
+    "turns": "9dd51e6ebc16617688f1c6f9cfd7c7ca6f68c4d82d9f830692be146de0171077",
+    "version": 1
+  },
+  "previous_gap": 0.6607558163001759,
+  "previous_speaker": "SPEAKER_01",
+  "reused_gap": true
+}

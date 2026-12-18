@@ -29,7 +29,7 @@ normal_diar/
 pyannote_compare_*/
 pyannote_out/
 single_study*_out/
-study_out*/
+
 tuning_out*/
 benchmark_out*/
 benchmark_smoke*/
@@ -98,3 +98,5 @@ checkpoints/
 # Secrets
 .env
 *.token
+
+/data

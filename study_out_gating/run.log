@@ -1,0 +1,268 @@
+PA0: 9 WAVs
+PA1: 22 WAVs
+PA10: 7 WAVs
+PA11: 23 WAVs
+PA12: 10 WAVs
+PA13: 12 WAVs
+PA14: 9 WAVs
+PA15: 9 WAVs
+PA16: 19 WAVs
+PA18: 9 WAVs
+PA2: 16 WAVs
+PA3: 19 WAVs
+PA4: 11 WAVs
+PA5: 11 WAVs
+PA6: 4 WAVs
+PA7: 11 WAVs
+PA8: 14 WAVs
+PA9: 6 WAVs
+Total: 221 recordings, 18 participants
+C:\Users\ac9t5\Gating_Autism\Autism_pipeline\.venv-study-gpu\Lib\site-packages\pyannote\audio\core\io.py:47: UserWarning: 
+torchcodec is not installed correctly so built-in audio decoding will fail. Solutions are:
+* use audio preloaded in-memory as a {'waveform': (channel, time) torch.Tensor, 'sample_rate': int} dictionary;
+* fix torchcodec installation. Error message was:
+
+Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6 and 7.
+          2. The PyTorch version (2.8.0+cu126) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 7: Could not find module 'C:\Users\ac9t5\Gating_Autism\Autism_pipeline\.venv-study-gpu\Lib\site-packages\torchcodec\libtorchcodec_core7.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+FFmpeg version 6: Could not find module 'C:\Users\ac9t5\Gating_Autism\Autism_pipeline\.venv-study-gpu\Lib\site-packages\torchcodec\libtorchcodec_core6.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+FFmpeg version 5: Could not find module 'C:\Users\ac9t5\Gating_Autism\Autism_pipeline\.venv-study-gpu\Lib\site-packages\torchcodec\libtorchcodec_core5.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+FFmpeg version 4: Could not find module 'C:\Users\ac9t5\Gating_Autism\Autism_pipeline\.venv-study-gpu\Lib\site-packages\torchcodec\libtorchcodec_core4.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+[end of libtorchcodec loading traceback].
+  warnings.warn(
+Running pyannote on NVIDIA GeForce RTX 2080
+funasr version: 1.3.1.
+Downloading Model from https://www.modelscope.cn to directory: C:\Users\ac9t5\.cache\modelscope\hub\models\iic\speech_campplus_sv_zh-cn_16k-common
+WARNING:root:trust_remote_code: False
+Loaded the voice encoder model on cuda in 0.05 seconds.
+PA0 1/9  MontyLentz_2023-12-12_15_37.wav
+PA0 2/9  MontyLentz_2023-12-13_10_27.wav
+PA0 3/9  MontyLentz_2023-12-14_07_10.wav
+PA0 4/9  MontyLentz_2023-12-14_08_10.wav
+PA0 5/9  MontyLentz_2023-12-16_18_01.wav
+PA0 6/9  MontyLentz_2023-12-17_18_00.wav
+PA0 7/9  MontyLentz_2023-12-18_14_00.wav
+PA0 8/9  MontyLentz_2023-12-18_18_00.wav
+PA0 9/9  MontyLentz_2023-12-19_12_32.wav
+PA1 1/22  pa1_2024-02-08_19_15.wav
+PA1 2/22  pa1_2024-02-08_21_16.wav
+PA1 3/22  pa1_2024-02-09_19_05.wav
+PA1 4/22  pa1_2024-02-10_18_54.wav
+PA1 5/22  pa1_2024-02-10_19_15.wav
+PA1 6/22  pa1_2024-02-11_11_09.wav
+PA1 7/22  pa1_2024-02-11_22_06.wav
+PA1 8/22  pa1_2024-02-12_18_50.wav
+PA1 9/22  pa1_2024-02-12_19_50.wav
+PA1 10/22  pa1_2024-02-13_19_44.wav
+PA1 11/22  pa1_2024-02-13_22_13.wav
+PA1 12/22  pa1_2024-02-14_20_18.wav
+PA1 13/22  pa1_2024-02-14_22_15.wav
+PA1 14/22  pa1_2024-02-15_19_02.wav
+PA1 15/22  pa1_2024-02-16_12_34.wav
+PA1 16/22  pa1_2024-02-16_14_10.wav
+PA1 17/22  pa1_2024-02-17_13_53.wav
+PA1 18/22  pa1_2024-02-17_19_27.wav
+PA1 19/22  pa1_2024-02-18_16_03.wav
+PA1 20/22  pa1_2024-02-18_18_39.wav
+PA1 21/22  pa1_2024-02-19_12_50.wav
+PA1 22/22  pa1_2024-02-19_13_09.wav
+PA10 1/7  pa10_2024-03-21_16_46.wav
+PA10 2/7  pa10_2024-03-22_15_41.wav
+PA10 3/7  pa10_2024-04-16_15_56.wav
+PA10 4/7  pa10_2024-04-17_16_13.wav
+PA10 5/7  pa10_2024-04-19_15_54.wav
+PA10 6/7  pa10_2024-04-20_10_05.wav
+PA10 7/7  pa10_2024-04-22_15_42.wav
+PA11 1/23  pa11_2024-04-02_16_17.wav
+PA11 2/23  pa11_2024-04-02_18_33.wav
+PA11 3/23  pa11_2024-04-02_19_32.wav
+PA11 4/23  pa11_2024-04-04_08_13.wav
+PA11 5/23  pa11_2024-04-04_08_18.wav
+PA11 6/23  pa11_2024-04-04_09_31.wav
+PA11 7/23  pa11_2024-04-04_09_49.wav
+PA11 8/23  pa11_2024-04-04_12_52.wav
+PA11 9/23  pa11_2024-04-04_13_07.wav
+PA11 10/23  pa11_2024-04-04_15_19.wav
+PA11 11/23  pa11_2024-04-04_15_46.wav
+PA11 12/23  pa11_2024-04-04_17_31.wav
+PA11 13/23  pa11_2024-04-05_08_26.wav
+PA11 14/23  pa11_2024-04-06_12_46.wav
+PA11 15/23  pa11_2024-04-06_17_45.wav
+PA11 16/23  pa11_2024-04-10_08_25.wav
+PA11 17/23  pa11_2024-04-11_08_36.wav
+PA11 18/23  pa11_2024-04-11_09_40.wav
+PA11 19/23  pa11_2024-04-11_15_34.wav
+PA11 20/23  pa11_2024-04-11_17_37.wav
+PA11 21/23  pa11_2024-04-13_22_43.wav
+PA11 22/23  pa11_2024-04-15_16_48.wav
+PA11 23/23  pa11_2024-04-15_22_09.wav
+PA12 1/10  pa12_2024-04-10_18_10.wav
+PA12 2/10  pa12_2024-04-12_13_31.wav
+PA12 3/10  pa12_2024-04-12_17_43.wav
+PA12 4/10  pa12_2024-04-15_06_58.wav
+PA12 5/10  pa12_2024-04-15_13_32.wav
+PA12 6/10  pa12_2024-04-15_13_57.wav
+PA12 7/10  pa12_2024-04-18_20_08.wav
+PA12 8/10  pa12_2024-04-19_06_59.wav
+PA12 9/10  pa12_2024-04-19_08_54.wav
+PA12 10/10  pa12_2024-04-24_07_01.wav
+PA13 1/12  pa13_2024-04-17_10_12.wav
+PA13 2/12  pa13_2024-04-19_10_30.wav
+PA13 3/12  pa13_2024-04-20_17_47.wav
+PA13 4/12  pa13_2024-04-24_16_56.wav
+PA13 5/12  pa13_2024-04-25_10_37.wav
+PA13 6/12  pa13_2024-04-27_15_11.wav
+PA13 7/12  pa13_2024-04-27_20_15.wav
+PA13 8/12  pa13_2024-05-01_10_44.wav
+PA13 9/12  pa13_2024-05-01_17_21.wav
+PA13 10/12  pa13_2024-05-03_09_12.wav
+PA13 11/12  pa13_2024-05-03_09_50.wav
+PA13 12/12  pa13_2024-05-03_18_00.wav
+PA14 1/9  pa14_2024-04-16_17_00.wav
+PA14 2/9  pa14_2024-04-16_18_03.wav
+PA14 3/9  pa14_2024-04-16_18_28.wav
+PA14 4/9  pa14_2024-04-16_20_22.wav
+PA14 5/9  pa14_2024-04-17_09_33.wav
+PA14 6/9  pa14_2024-04-17_11_42.wav
+PA14 7/9  pa14_2024-04-17_15_16.wav
+PA14 8/9  pa14_2024-04-18_15_53.wav
+PA14 9/9  pa14_2024-04-20_09_05.wav
+PA15 1/9  pa15_2024-04-21_16_59.wav
+PA15 2/9  pa15_2024-04-23_14_15.wav
+PA15 3/9  pa15_2024-04-27_16_58.wav
+PA15 4/9  pa15_2024-04-30_19_41.wav
+PA15 5/9  pa15_2024-05-05_17_39.wav
+PA15 6/9  pa15_2024-05-05_22_38.wav
+PA15 7/9  pa15_2024-05-06_14_50.wav
+PA15 8/9  pa15_2024-05-08_16_31.wav
+PA15 9/9  pa15_2024-05-08_21_12.wav
+PA16 1/19  pa16_2024-04-19_11_51.wav
+PA16 2/19  pa16_2024-04-21_10_07.wav
+PA16 3/19  pa16_2024-04-21_12_00.wav
+PA16 4/19  pa16_2024-04-25_16_53.wav
+PA16 5/19  pa16_2024-04-27_08_43.wav
+PA16 6/19  pa16_2024-04-28_10_12.wav
+PA16 7/19  pa16_2024-04-28_10_56.wav
+PA16 8/19  pa16_2024-05-01_09_51.wav
+PA16 9/19  pa16_2024-05-01_11_00.wav
+PA16 10/19  pa16_2024-05-01_14_18.wav
+PA16 11/19  pa16_2024-05-02_10_02.wav
+PA16 12/19  pa16_2024-05-03_09_59.wav
+PA16 13/19  pa16_2024-05-03_10_50.wav
+PA16 14/19  pa16_2024-05-03_12_51.wav
+PA16 15/19  pa16_2024-05-03_15_18.wav
+PA16 16/19  pa16_2024-05-04_15_17.wav
+PA16 17/19  pa16_2024-05-05_09_04.wav
+PA16 18/19  pa16_2024-05-06_14_40.wav
+PA16 19/19  pa16_2024-05-06_15_02.wav
+PA18 1/9  pa18_2024-04-27_07_45.wav
+PA18 2/9  pa18_2024-05-19_16_26.wav
+PA18 3/9  pa18_2024-05-20_14_39.wav
+PA18 4/9  pa18_2024-05-20_18_18.wav
+PA18 5/9  pa18_2024-05-25_12_54.wav
+PA18 6/9  pa18_2024-05-25_14_14.wav
+PA18 7/9  pa18_2024-05-26_18_01.wav
+PA18 8/9  pa18_2024-05-27_15_24.wav
+PA18 9/9  pa18_2024-05-30_16_51.wav
+PA2 1/16  pa2_2024-02-16_08_46.wav
+PA2 2/16  pa2_2024-02-16_09_52.wav
+PA2 3/16  pa2_2024-02-18_13_12.wav
+PA2 4/16  pa2_2024-02-20_15_59.wav
+PA2 5/16  pa2_2024-02-21_18_00.wav
+PA2 6/16  pa2_2024-02-22_19_50.wav
+PA2 7/16  pa2_2024-02-23_16_33.wav
+PA2 8/16  pa2_2024-02-25_14_12.wav
+PA2 9/16  pa2_2024-02-25_14_29.wav
+PA2 10/16  pa2_2024-02-29_12_40.wav
+PA2 11/16  pa2_2024-02-29_15_40.wav
+PA2 12/16  pa2_2024-03-01_08_59.wav
+PA2 13/16  pa2_2024-03-01_10_42.wav
+PA2 14/16  pa2_2024-03-03_14_11.wav
+PA2 15/16  pa2_2024-03-04_15_15.wav
+PA2 16/16  pa2_2024-03-04_16_03.wav
+PA3 1/19  PA3_2024-03-01_10_51.wav
+PA3 2/19  PA3_2024-03-02_13_24.wav
+PA3 3/19  PA3_2024-03-03_16_37.wav
+PA3 4/19  PA3_2024-03-04_14_35.wav
+PA3 5/19  PA3_2024-03-06_11_01.wav
+PA3 6/19  PA3_2024-03-07_09_09.wav
+PA3 7/19  PA3_2024-03-07_13_11.wav
+PA3 8/19  PA3_2024-03-08_11_26.wav
+PA3 9/19  PA3_2024-03-09_12_30.wav
+PA3 10/19  PA3_2024-03-11_13_06.wav
+PA3 11/19  PA3_2024-03-15_10_22.wav
+PA3 12/19  PA3_2024-03-17_19_13.wav
+PA3 13/19  PA3_2024-03-18_14_30.wav
+PA3 14/19  PA3_2024-03-18_15_34.wav
+PA3 15/19  PA3_2024-03-20_12_52.wav
+PA3 16/19  PA3_2024-03-28_12_21.wav
+PA3 17/19  PA3_2024-04-01_11_44.wav
+PA3 18/19  PA3_2024-04-01_12_58.wav
+PA3 19/19  PA3_2024-04-02_13_07.wav
+PA4 1/11  PA4_2024-03-06_15_57.wav
+PA4 2/11  PA4_2024-03-06_19_19.wav
+PA4 3/11  PA4_2024-03-07_15_47.wav
+PA4 4/11  PA4_2024-03-08_17_27.wav
+PA4 5/11  PA4_2024-03-09_11_32.wav
+PA4 6/11  PA4_2024-03-10_16_05.wav
+PA4 7/11  PA4_2024-03-10_17_11.wav
+PA4 8/11  PA4_2024-03-11_12_21.wav
+PA4 9/11  PA4_2024-03-11_17_12.wav
+PA4 10/11  PA4_2024-03-12_15_29.wav
+PA4 11/11  PA4_2024-03-12_18_39.wav
+PA5 1/11  PA5_2024-03-08_13_13.wav
+PA5 2/11  PA5_2024-03-09_11_02.wav
+PA5 3/11  PA5_2024-03-09_12_15.wav
+PA5 4/11  PA5_2024-03-11_17_59.wav
+PA5 5/11  PA5_2024-03-11_18_38.wav
+PA5 6/11  PA5_2024-03-14_12_36.wav
+PA5 7/11  PA5_2024-03-15_13_24.wav
+PA5 8/11  PA5_2024-03-16_10_59.wav
+PA5 9/11  PA5_2024-03-16_12_58.wav
+PA5 10/11  PA5_2024-03-19_14_09.wav
+PA5 11/11  PA5_2024-03-21_13_27.wav
+PA6 1/4  pa6_2024-03-07_21_58.wav
+PA6 2/4  pa6_2024-03-07_22_15.wav
+PA6 3/4  pa6_2024-03-08_18_03.wav
+PA6 4/4  pa6_2024-03-09_19_23.wav
+PA7 1/11  pa7_2024-03-13_06_32.wav
+PA7 2/11  pa7_2024-03-13_14_02.wav
+PA7 3/11  pa7_2024-03-15_10_22.wav
+PA7 4/11  pa7_2024-03-15_12_31.wav
+PA7 5/11  pa7_2024-03-16_10_17.wav
+PA7 6/11  pa7_2024-03-21_10_30.wav
+PA7 7/11  pa7_2024-03-22_10_27.wav
+PA7 8/11  pa7_2024-03-22_14_12.wav
+PA7 9/11  pa7_2024-03-25_10_30.wav
+PA7 10/11  pa7_2024-03-26_12_22.wav
+PA7 11/11  pa7_2024-03-27_12_19.wav
+PA8 1/14  pa8_2024-03-12_20_55.wav
+PA8 2/14  pa8_2024-03-13_11_02.wav
+PA8 3/14  pa8_2024-03-13_16_56.wav
+PA8 4/14  pa8_2024-03-14_18_58.wav
+PA8 5/14  pa8_2024-03-16_18_30.wav
+PA8 6/14  pa8_2024-03-18_12_11.wav
+PA8 7/14  pa8_2024-03-21_21_57.wav
+PA8 8/14  pa8_2024-03-23_17_57.wav
+PA8 9/14  pa8_2024-03-24_12_37.wav
+PA8 10/14  pa8_2024-03-26_16_35.wav
+PA8 11/14  pa8_2024-03-29_19_55.wav
+PA8 12/14  pa8_2024-03-30_16_10.wav
+PA8 13/14  pa8_2024-04-02_10_32.wav
+PA8 14/14  pa8_2024-04-02_14_30.wav
+PA9 1/6  pa9_2024-03-23_19_06.wav
+PA9 2/6  pa9_2024-03-24_12_50.wav
+PA9 3/6  pa9_2024-03-27_17_56.wav
+PA9 4/6  pa9_2024-03-29_17_12.wav
+PA9 5/6  pa9_2024-03-31_11_34.wav
+PA9 6/6  pa9_2024-04-07_10_22.wav
+Saved 221 recordings, 220 ranked

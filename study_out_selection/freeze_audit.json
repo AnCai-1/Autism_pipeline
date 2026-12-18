@@ -1,0 +1,45 @@
+{
+  "verified_utc": "2026-12-15T01:54:00.251588+00:00",
+  "git_commit": "720c81fad35bf05e51f3d9b854b4e978b4f3c8a6",
+  "baseline": "study_out_timeline_934da8a",
+  "full": 221,
+  "pilot": 51,
+  "cache_files_checked": 442,
+  "previous_files_checked": 972,
+  "wav_files_checked": 228,
+  "input_metadata_changes": {
+    "previous": [],
+    "wavs": []
+  },
+  "weights_sha256": "3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8",
+  "summary": {
+    "reuse": 162,
+    "rebuild": 58,
+    "no_candidates": 1,
+    "baseline_changed": 0,
+    "turns_scored": 103333,
+    "candidate_speakers": 766
+  },
+  "frozen_sha256": {
+    "study.json": "89082bd1c174d077b430caeeaf697802e7497a4d28921671c967341c8213ee63",
+    "candidates.csv": "b1f33b24621ac67d1662160cf34de875afb30bcc9bb232f43414a612b7c8f43e",
+    "selections.csv": "84165761fe798b2aac6581d812a63e630ab61bc6318717f0625012f2e67e0148",
+    "full/current/decisions.json": "d8d27edae3978f8dfd3b9f2b1c10d52c33bc58e6883c2dcf5a3de01fa7822ab7",
+    "full/current/recordings.csv": "9cff533e7fd9635451d0fda1b815bc541406e7ec2c32581faba5b8224c84a1c2",
+    "full/max_cosine/decisions.json": "7c6b6ea8574b105145d20148ecac1f31e833236a3e3455ed518159909bb6d679",
+    "full/max_cosine/recordings.csv": "996b347f9d2d3ab34487c3fab053ea41d2aa806faa5474c3f6fcd9597668be2d",
+    "full/weighted/decisions.json": "81ad5e7324ae28bb37f2b529d9265518fe48853f1f6f893daf68cd92efe508c8",
+    "full/weighted/recordings.csv": "7efa42a63659be9ad01666052520ffec3d789b2453613a09aa0f5563b7647947",
+    "full/matched_seconds/decisions.json": "78e59b1a675673291a2fd54be79a81829fb06bfa6afceaa3cd1ed5f6df0bdb74",
+    "full/matched_seconds/recordings.csv": "c96a76277a76e9c844a55c1c750e366a4c8324bf3beea2e88ce08a5a3df46495",
+    "pilot/current/decisions.json": "74586fd3cd2376718fd7ea647e9afdcd51da9bde24ec97803aef40736c543d17",
+    "pilot/current/recordings.csv": "05bbea1da716600feda5bb544a7f878247b35a9a0e2c8e01ce8fa7e138e0ac78",
+    "pilot/max_cosine/decisions.json": "e9b74523c00bc3cb20bbbf07d44a594939274cbffa3bbad541686d44f75f880b",
+    "pilot/max_cosine/recordings.csv": "d44e083024eddedf65d11f9e802ca417d72df13102a482282524b364b1e8b18b",
+    "pilot/weighted/decisions.json": "37e7b6433c15ab27fe2497fb3114d4fddc31cac430b6693c03ecb29d544edbce",
+    "pilot/weighted/recordings.csv": "6a8374e7232a998fadc4afd1d4ea4e995748ca0c31035c493f03204f61229c30",
+    "pilot/matched_seconds/decisions.json": "9898b70dde2d9abf84d4987f3899e6338bd194b0633a527fd57d81601fdb1506",
+    "pilot/matched_seconds/recordings.csv": "ffae86a3a719e7db95074ab7a20a95b42892b4e95513f7cf3987bc73ec796f98",
+    "thresholds.csv": "9f46b7b4a9f2397bace57960126a9ea2273ae74f0133d48cd0868d062778a8e8"
+  }
+}

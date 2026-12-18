@@ -1,0 +1,52 @@
+{
+  "segment_gate_trial.py": {
+    "git_sha": "7e6b417382e2745ee943f21546de4320f66f85bf",
+    "sha256": "dffb60f928e134aba6659ca042be77667d280a97da2a8d55fba6fdfc908b1ecd",
+    "bytes": 8300
+  },
+  "study_out_gate_trial/README.md": {
+    "git_sha": "fb8f83101560460ee00511451067a5fa25643fc2",
+    "sha256": "9aebdcf71263374977f8e2c2dc6ff32b1a540003607ce703e0a638f6a66660fe",
+    "bytes": 4783
+  },
+  "study_out_gate_trial/gate_summary.csv": {
+    "git_sha": "ad1f834ebabc71073371115c573c7307b4fb5dda",
+    "sha256": "a61e9d232968399d701e600c161fbe507c35d2f337d52bc3de1d66d68922fa25",
+    "bytes": 29069
+  },
+  "study_intermediates/README.md": {
+    "git_sha": "d6074bd7e8dc81ac4a31906185529a7e4ed55655",
+    "sha256": "97b55b3c6800388cfb5f95cc8ac7c3cf5f8f161a7761973949c94fee14ff011d",
+    "bytes": 4865
+  },
+  "study_intermediates/replay.py": {
+    "git_sha": "69ae8b815afbb7e7141f9dc904945ca40043fadd",
+    "sha256": "5a867148b8f19c46eb4d8d938ba61003bbd8d30d5b440349a319e6f5a8d17850",
+    "bytes": 6681
+  },
+  "study_intermediates/manifest.json": {
+    "git_sha": "e807cccd1b7d9356a6cb68d3a44932370daa5bc2",
+    "sha256": "28fa9ec41890300dc53a1dd52da703e5d946dfd3dafae744c2db36c0063b1234",
+    "bytes": 68159
+  },
+  "study_intermediates/segments.tar.xz": {
+    "git_sha": "1466dfaffdc352d4bc4fa44a74b4cdd9019ff2eb",
+    "sha256": "d9306dc2288a8e4eb57137752b652c5292065a8d24be14fb6914bd599ea07167",
+    "bytes": 1599728
+  },
+  "study_intermediates/selection.tar.xz": {
+    "git_sha": "b2b1714e459120acc3898a6509ca81baf7b90ac8",
+    "sha256": "cc309e39afd79bdd992b558e164fcc327371b06648702e130ccafc3953fa1fa6",
+    "bytes": 758480
+  },
+  "study_intermediates/timeline.tar.xz": {
+    "git_sha": "29640c2559675f938418cc442df793100498338d",
+    "sha256": "45a4cc3a1f6efe9707673cb59f817d26fe46bfb62a34f933f885df000b0cc6cf",
+    "bytes": 2196892
+  },
+  "study_intermediates/.gitignore": {
+    "git_sha": "d760ed2c89563d55be03c45097198e5176ffd70f",
+    "sha256": "0fb84618dbe40a2bb50f6a49eee5939630dd74bb446ac510b4cab000b1d92474",
+    "bytes": 11
+  }
+}

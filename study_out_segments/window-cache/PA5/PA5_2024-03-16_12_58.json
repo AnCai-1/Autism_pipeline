@@ -1,0 +1,770 @@
+{
+  "key": {
+    "enrollment_turns": "a4fe28eb8c180d99e19f132f855a5536fdb16a40393aa31a3c67f594266e4420",
+    "max_sec": 5.0,
+    "min_sec": 1.5,
+    "min_vad": 0.8,
+    "model": "C:\\Users\\ac9t5\\.cache\\modelscope\\hub\\models\\iic\\speech_campplus_sv_zh-cn_16k-common",
+    "prediction": "213b7667baede0f9b8dc940459b41332db51a8c00c6db8d413cc17cb3b484e07",
+    "turns": "96c5a1681b23d5cd4193a882e0b47ca650af3fd3233dabbb54384235d0d2fedc",
+    "version": 1
+  },
+  "scores": [
+    {
+      "cosine": 0.4421404004096985,
+      "end": 59.025968750000004,
+      "speaker": "SPEAKER_00",
+      "start": 56.781593750000006,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.4143192768096924,
+      "end": 80.22096875000001,
+      "speaker": "SPEAKER_02",
+      "start": 75.24284375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.203670933842659,
+      "end": 147.21471875,
+      "speaker": "SPEAKER_00",
+      "start": 144.88596875000002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.21855050325393677,
+      "end": 154.03221875,
+      "speaker": "SPEAKER_01",
+      "start": 149.05409375000002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.24370287358760834,
+      "end": 160.10721875000002,
+      "speaker": "SPEAKER_01",
+      "start": 157.96409375000002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.11935145407915115,
+      "end": 164.89971875,
+      "speaker": "SPEAKER_01",
+      "start": 161.94659375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.22912277281284332,
+      "end": 167.85284375,
+      "speaker": "SPEAKER_01",
+      "start": 164.89971875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.17632251977920532,
+      "end": 170.53596875000002,
+      "speaker": "SPEAKER_01",
+      "start": 168.93284375000002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2359590232372284,
+      "end": 178.06221875,
+      "speaker": "SPEAKER_01",
+      "start": 176.54346875000002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3939017057418823,
+      "end": 182.88846875000002,
+      "speaker": "SPEAKER_02",
+      "start": 180.23909375000002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.15425904095172882,
+      "end": 185.47034375,
+      "speaker": "SPEAKER_00",
+      "start": 183.41159375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.24703510105609894,
+      "end": 187.03971875000002,
+      "speaker": "SPEAKER_01",
+      "start": 185.47034375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.266065776348114,
+      "end": 192.92909375000002,
+      "speaker": "SPEAKER_01",
+      "start": 188.72721875000002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2374413162469864,
+      "end": 201.83909375000002,
+      "speaker": "SPEAKER_01",
+      "start": 199.13909375,
+      "vad_support": 0.8329976851851852
+    },
+    {
+      "cosine": 0.17660218477249146,
+      "end": 235.18409375000002,
+      "speaker": "SPEAKER_01",
+      "start": 231.53909375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2499629110097885,
+      "end": 238.82909375000003,
+      "speaker": "SPEAKER_01",
+      "start": 235.18409375000002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.27453136444091797,
+      "end": 257.18909375000004,
+      "speaker": "SPEAKER_01",
+      "start": 254.23596875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.15596960484981537,
+      "end": 260.27721875000003,
+      "speaker": "SPEAKER_01",
+      "start": 258.69096875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.19752776622772217,
+      "end": 268.39409375,
+      "speaker": "SPEAKER_01",
+      "start": 265.32284375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2977612316608429,
+      "end": 275.39721875000004,
+      "speaker": "SPEAKER_01",
+      "start": 271.98846875000004,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3269208073616028,
+      "end": 278.80596875000003,
+      "speaker": "SPEAKER_01",
+      "start": 275.39721875000004,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.1574663370847702,
+      "end": 282.21471875000003,
+      "speaker": "SPEAKER_01",
+      "start": 279.49784375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.216592937707901,
+      "end": 287.09159375,
+      "speaker": "SPEAKER_01",
+      "start": 284.98221875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.25186896324157715,
+      "end": 291.07409375000003,
+      "speaker": "SPEAKER_01",
+      "start": 288.37409375000004,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.21585436165332794,
+      "end": 300.69284375,
+      "speaker": "SPEAKER_01",
+      "start": 297.35159375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.19648703932762146,
+      "end": 304.03409375,
+      "speaker": "SPEAKER_01",
+      "start": 300.69284375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.09030107408761978,
+      "end": 307.76346875,
+      "speaker": "SPEAKER_00",
+      "start": 304.96221875000003,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.26661166548728943,
+      "end": 310.69971875000005,
+      "speaker": "SPEAKER_00",
+      "start": 308.03346875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.27064526081085205,
+      "end": 314.09159375,
+      "speaker": "SPEAKER_00",
+      "start": 312.10034375000004,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3371976315975189,
+      "end": 318.79971875,
+      "speaker": "SPEAKER_01",
+      "start": 315.52596875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2603287696838379,
+      "end": 322.07346875,
+      "speaker": "SPEAKER_01",
+      "start": 318.79971875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.22355273365974426,
+      "end": 338.22284375000004,
+      "speaker": "SPEAKER_00",
+      "start": 336.02909375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.31663352251052856,
+      "end": 344.46659375,
+      "speaker": "SPEAKER_01",
+      "start": 341.53034375000004,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.23611955344676971,
+      "end": 347.40284375000005,
+      "speaker": "SPEAKER_01",
+      "start": 344.46659375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2917450964450836,
+      "end": 350.50784375,
+      "speaker": "SPEAKER_02",
+      "start": 348.16221875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3597671687602997,
+      "end": 353.13190625000004,
+      "speaker": "SPEAKER_01",
+      "start": 350.54159375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.1926572471857071,
+      "end": 355.72221875,
+      "speaker": "SPEAKER_01",
+      "start": 353.13190625000004,
+      "vad_support": 0.9489564483049631
+    },
+    {
+      "cosine": 0.30567461252212524,
+      "end": 363.83065625,
+      "speaker": "SPEAKER_01",
+      "start": 359.94096875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2409181296825409,
+      "end": 367.72034375,
+      "speaker": "SPEAKER_01",
+      "start": 363.83065625,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.24448470771312714,
+      "end": 371.61003125,
+      "speaker": "SPEAKER_01",
+      "start": 367.72034375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.28012654185295105,
+      "end": 375.49971875,
+      "speaker": "SPEAKER_01",
+      "start": 371.61003125,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2239614725112915,
+      "end": 382.90784375000004,
+      "speaker": "SPEAKER_01",
+      "start": 380.76471875000004,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.16570475697517395,
+      "end": 392.34096875,
+      "speaker": "SPEAKER_01",
+      "start": 389.48909375000005,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.099540576338768,
+      "end": 395.19284375,
+      "speaker": "SPEAKER_01",
+      "start": 392.34096875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.12039783596992493,
+      "end": 401.52096875,
+      "speaker": "SPEAKER_01",
+      "start": 399.81659375000004,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.14055103063583374,
+      "end": 406.80284375,
+      "speaker": "SPEAKER_01",
+      "start": 404.22096875000005,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3448224365711212,
+      "end": 411.03846875,
+      "speaker": "SPEAKER_01",
+      "start": 408.37221875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2716147005558014,
+      "end": 413.70471875000004,
+      "speaker": "SPEAKER_01",
+      "start": 411.03846875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.05669035762548447,
+      "end": 418.98659375000005,
+      "speaker": "SPEAKER_01",
+      "start": 415.02096875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.21036243438720703,
+      "end": 426.95159375000003,
+      "speaker": "SPEAKER_01",
+      "start": 424.96034375000005,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3118882477283478,
+      "end": 431.03534375000004,
+      "speaker": "SPEAKER_01",
+      "start": 427.39034375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.24554458260536194,
+      "end": 434.88284375,
+      "speaker": "SPEAKER_01",
+      "start": 431.96346875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2518848180770874,
+      "end": 437.80221875,
+      "speaker": "SPEAKER_01",
+      "start": 434.88284375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.15916703641414642,
+      "end": 443.77596875,
+      "speaker": "SPEAKER_00",
+      "start": 442.18971875000005,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.27487900853157043,
+      "end": 446.52659375,
+      "speaker": "SPEAKER_01",
+      "start": 443.77596875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3082919418811798,
+      "end": 454.57596875,
+      "speaker": "SPEAKER_00",
+      "start": 451.60596875000005,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3731094002723694,
+      "end": 470.87721875000005,
+      "speaker": "SPEAKER_02",
+      "start": 467.77221875000004,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.21288514137268066,
+      "end": 472.46346875,
+      "speaker": "SPEAKER_01",
+      "start": 470.91096875000005,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.30263403058052063,
+      "end": 477.17159375000006,
+      "speaker": "SPEAKER_01",
+      "start": 472.95284375000006,
+      "vad_support": 0.9431111111111089
+    },
+    {
+      "cosine": 0.19933101534843445,
+      "end": 481.76159375000003,
+      "speaker": "SPEAKER_01",
+      "start": 478.72409375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.29423877596855164,
+      "end": 485.58096875,
+      "speaker": "SPEAKER_01",
+      "start": 481.96409375,
+      "vad_support": 0.9253499222395072
+    },
+    {
+      "cosine": 0.31240415573120117,
+      "end": 489.19784375000006,
+      "speaker": "SPEAKER_01",
+      "start": 485.58096875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.15867172181606293,
+      "end": 492.81471875000005,
+      "speaker": "SPEAKER_01",
+      "start": 489.19784375000006,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2967662513256073,
+      "end": 498.36659375000005,
+      "speaker": "SPEAKER_00",
+      "start": 495.63284375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.10297252237796783,
+      "end": 544.46909375,
+      "speaker": "SPEAKER_00",
+      "start": 542.4440937500001,
+      "vad_support": 0.9625154320988177
+    },
+    {
+      "cosine": 0.104704350233078,
+      "end": 548.89034375,
+      "speaker": "SPEAKER_03",
+      "start": 545.1272187500001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.17873705923557281,
+      "end": 552.2990937500001,
+      "speaker": "SPEAKER_00",
+      "start": 550.24034375,
+      "vad_support": 0.9175925925925971
+    },
+    {
+      "cosine": 0.3650953769683838,
+      "end": 567.97596875,
+      "speaker": "SPEAKER_00",
+      "start": 563.23409375,
+      "vad_support": 0.9493871095294557
+    },
+    {
+      "cosine": 0.08354881405830383,
+      "end": 645.7022187499999,
+      "speaker": "SPEAKER_00",
+      "start": 643.4578437499999,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.18186208605766296,
+      "end": 654.4265937499999,
+      "speaker": "SPEAKER_00",
+      "start": 652.0303437499999,
+      "vad_support": 0.9847287428273546
+    },
+    {
+      "cosine": 0.20355205237865448,
+      "end": 709.84409375,
+      "speaker": "SPEAKER_01",
+      "start": 707.17784375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.17577135562896729,
+      "end": 716.79659375,
+      "speaker": "SPEAKER_01",
+      "start": 714.06284375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2701926827430725,
+      "end": 720.3572187500001,
+      "speaker": "SPEAKER_01",
+      "start": 717.1003437500001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.30175986886024475,
+      "end": 740.7253437500001,
+      "speaker": "SPEAKER_01",
+      "start": 736.5234687500001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.05476689338684082,
+      "end": 743.0034687500001,
+      "speaker": "SPEAKER_01",
+      "start": 741.3159687500001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.29319408535957336,
+      "end": 753.4153437500001,
+      "speaker": "SPEAKER_01",
+      "start": 750.09096875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.31448307633399963,
+      "end": 785.83221875,
+      "speaker": "SPEAKER_02",
+      "start": 784.1615937500001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3655391037464142,
+      "end": 835.2253437500001,
+      "speaker": "SPEAKER_02",
+      "start": 833.5378437500001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3376556932926178,
+      "end": 843.8484687500002,
+      "speaker": "SPEAKER_00",
+      "start": 842.02596875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.26740965247154236,
+      "end": 863.7609687500001,
+      "speaker": "SPEAKER_00",
+      "start": 861.7022187500002,
+      "vad_support": 0.9849574984820607
+    },
+    {
+      "cosine": 0.07428323477506638,
+      "end": 897.6965937500001,
+      "speaker": "SPEAKER_00",
+      "start": 896.1272187500001,
+      "vad_support": 0.9599960175229361
+    },
+    {
+      "cosine": 0.14478673040866852,
+      "end": 935.02409375,
+      "speaker": "SPEAKER_00",
+      "start": 932.74596875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.25322437286376953,
+      "end": 983.7590937500001,
+      "speaker": "SPEAKER_00",
+      "start": 981.5990937500001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.15288527309894562,
+      "end": 988.99034375,
+      "speaker": "SPEAKER_03",
+      "start": 986.05409375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.06606554239988327,
+      "end": 992.70284375,
+      "speaker": "SPEAKER_03",
+      "start": 990.8972187500001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3373584747314453,
+      "end": 1002.3469062500001,
+      "speaker": "SPEAKER_00",
+      "start": 999.5203437500002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3192618787288666,
+      "end": 1005.17346875,
+      "speaker": "SPEAKER_00",
+      "start": 1002.3469062500001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2290656715631485,
+      "end": 1008.6497187500001,
+      "speaker": "SPEAKER_02",
+      "start": 1005.89909375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.18415172398090363,
+      "end": 1082.73096875,
+      "speaker": "SPEAKER_00",
+      "start": 1079.5247187500001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2993345856666565,
+      "end": 1085.0090937500001,
+      "speaker": "SPEAKER_01",
+      "start": 1083.3047187500001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.15977460145950317,
+      "end": 1132.4109687500002,
+      "speaker": "SPEAKER_01",
+      "start": 1129.96409375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.11530136317014694,
+      "end": 1144.3415937500001,
+      "speaker": "SPEAKER_00",
+      "start": 1141.1522187500002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.08132274448871613,
+      "end": 1147.81784375,
+      "speaker": "SPEAKER_00",
+      "start": 1145.45534375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.166141539812088,
+      "end": 1157.94284375,
+      "speaker": "SPEAKER_00",
+      "start": 1154.3484687500002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.20353630185127258,
+      "end": 1211.6222187500002,
+      "speaker": "SPEAKER_01",
+      "start": 1208.87159375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.2310972809791565,
+      "end": 1213.51221875,
+      "speaker": "SPEAKER_00",
+      "start": 1211.6222187500002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.36726731061935425,
+      "end": 1215.7903437500001,
+      "speaker": "SPEAKER_00",
+      "start": 1213.8328437500002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.15937672555446625,
+      "end": 1218.13596875,
+      "speaker": "SPEAKER_01",
+      "start": 1216.1278437500002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.15494781732559204,
+      "end": 1225.7972187500002,
+      "speaker": "SPEAKER_00",
+      "start": 1222.0340937500002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.23173615336418152,
+      "end": 1295.9803437500002,
+      "speaker": "SPEAKER_00",
+      "start": 1293.48284375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.25463375449180603,
+      "end": 1301.4309687500001,
+      "speaker": "SPEAKER_00",
+      "start": 1298.84909375,
+      "vad_support": 0.9880295328007581
+    },
+    {
+      "cosine": 0.18555809557437897,
+      "end": 1303.20284375,
+      "speaker": "SPEAKER_01",
+      "start": 1301.6165937500002,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3048171103000641,
+      "end": 1314.9984687500003,
+      "speaker": "SPEAKER_02",
+      "start": 1312.5684687500002,
+      "vad_support": 0.9012345679012335
+    },
+    {
+      "cosine": 0.24682174623012543,
+      "end": 1317.83346875,
+      "speaker": "SPEAKER_00",
+      "start": 1314.9984687500003,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.22579948604106903,
+      "end": 1319.67284375,
+      "speaker": "SPEAKER_00",
+      "start": 1318.13721875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3179403245449066,
+      "end": 1321.8328437500002,
+      "speaker": "SPEAKER_00",
+      "start": 1319.82471875,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.5445693135261536,
+      "end": 1376.45721875,
+      "speaker": "SPEAKER_00",
+      "start": 1373.25096875,
+      "vad_support": 0.8979434697855249
+    },
+    {
+      "cosine": 0.40027543902397156,
+      "end": 1380.54096875,
+      "speaker": "SPEAKER_00",
+      "start": 1378.29659375,
+      "vad_support": 0.9628376496797313
+    }
+  ]
+}

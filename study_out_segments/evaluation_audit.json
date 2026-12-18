@@ -1,0 +1,48 @@
+{
+  "verified_utc": "2026-12-15T21:56:58.768761+00:00",
+  "recordings": 221,
+  "participants": 18,
+  "decisions_sha256": "c9f1a8baadaa9dd41f689caf102f1593eacbd587f0d1e7420a92ab6ee55de9e4",
+  "duration_source": "comparison / new labelling (seconds)",
+  "duration_scored": 220,
+  "no_duration": [
+    "PA3/PA3_2024-04-01_11_44"
+  ],
+  "timing_source": "new_label with single matches",
+  "timing_scored": 179,
+  "timing_exclusions": {
+    "No matching new_label": 35,
+    "Ambiguous new_label": 5,
+    "Reference marker CSV has 311 markers; expected start/end pairs": 1,
+    "Reference marker CSV has 327 markers; expected start/end pairs": 1
+  },
+  "individual_results_verified": 884,
+  "summaries_verified": 304,
+  "gates_checked": 2652,
+  "baseline_accuracy": 82.11577309129403,
+  "baseline_mae": 100.00336420454525,
+  "baseline_failures": 65,
+  "expected_baseline_reproduced": true,
+  "comparison_sha256": "b284ef3db0470377aa3b28582f83ebe43f783e51148206b587f608c8a21447de",
+  "evaluated_sha256": "9bd1c4bb2fed8acbc2e8a3435a0c70184db21f8ade9286ce86efe15094eafcf1",
+  "workbook_sha256": {
+    "PA0_comparison.xlsx": "268b2290b2bf98f1ac8427c7eef66bcb3dda881db927f6957441de11ec583afb",
+    "PA1_comparison.xlsx": "b28c86173b6b5519ccbe07bcae463fe3a30575c115e4f745b442ae7a8f0fcdb1",
+    "PA2_comparison.xlsx": "069462636cb0f757fc7408fd169a9a3ea54b02f8977a7b662eab4448dfb45adb",
+    "PA3_comparison.xlsx": "a06dcd0c8bfc3edb55b6ec1a12c01ed495513b4f7a662dd332ff26f33aea8ab1",
+    "PA4_comparison.xlsx": "9cf2d6edf90e976ce01ed4f013117d8a2a415e8a272146cb736b145fe4a37b77",
+    "PA5_comparison.xlsx": "d52b26baeda2c719985f21588bc7435b1045aaee817a796e5610845dca88a63f",
+    "PA6_comparison.xlsx": "d86c1d316d8d7485082a73e40ee39a9d95fb4de2850ad8722a1a4168f5fd212d",
+    "PA7_comparison_2.xlsx": "3ba61e4cb53746ba9e895600bb5852e6adef39a820d47f0fe5e6f37c2edce40b",
+    "PA8_comparison.xlsx": "3c9c0956410b3ac0cc09a16e382a5ad52f48eb1b56bfbb1c5d911d7c3a19154b",
+    "PA9_comparison.xlsx": "816f97807b3c709a3cff16e4ce96b2240a0fb5a2b702ad63e89e1ebb1b981f1f",
+    "PA10_comparison.xlsx": "329469f81ed6036f63e88c0bc2fc60d2f4c9baa9448d9c616a94e49395273e28",
+    "PA11_comparison.xlsx": "681d4c5c90e7f75f32a3c4998290a067e020b5c3caadd6b07d471865b67c1218",
+    "PA12_comparison.xlsx": "dc4d2f6cdda96eda6881e81fc590e34c0dae2a9a5957c030cfbcfcd7e9b431b7",
+    "PA13_comparison.xlsx": "6f39e6d8ccf7e0c681bcf18407a475d7f43b020c34316ed47c7fece1dff70c26",
+    "PA14_comparison.xlsx": "2106e429bf22fa714216bf88441dc4cc94007641c24333d346a78baae631d671",
+    "PA15_comparison.xlsx": "c467ea481a76bd183eff395b4b3ef57993f2b23743f905bcb8dffaaea369b9ba",
+    "PA16_comparison.xlsx": "d8d94efe7b8c6c138c3c33e31c5d2d65eefc44a26ae309b65090768d3fccd96c",
+    "PA18_comparison.xlsx": "8925ce0aa4465f83764ea8d2d713a200f1e64a01936162d4c4dfaf09abadb3d8"
+  }
+}

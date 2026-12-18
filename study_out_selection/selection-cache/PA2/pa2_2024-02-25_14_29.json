@@ -1,0 +1,23 @@
+{
+  "candidates": {},
+  "chosen": {
+    "current": null,
+    "matched_seconds": null,
+    "max_cosine": null,
+    "weighted": null
+  },
+  "gaps": {},
+  "key": {
+    "cosine_band": 0.1,
+    "enrollment_turns": "fd70e8b7e7c7f44706bc824c6d2e8648322dd92178d51c10d2209c1d0c2f63e4",
+    "match_threshold": 0.31,
+    "min_turn_sec": 0.5,
+    "model": "C:\\Users\\ac9t5\\.cache\\modelscope\\hub\\models\\iic\\speech_campplus_sv_zh-cn_16k-common",
+    "prediction": "e72ec45fe1d692ad303f4eb5b38b9e7b7021ed3cfc180734bcf9ebc48ef1e03a",
+    "turns": "da93b1b413000bb40301292b32f3ec25e2f6256ead471e89c770399c41cdf695",
+    "version": 1
+  },
+  "previous_gap": null,
+  "previous_speaker": null,
+  "reused_gap": false
+}

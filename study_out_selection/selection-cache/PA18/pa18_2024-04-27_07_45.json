@@ -1,0 +1,68 @@
+{
+  "candidates": {
+    "SPEAKER_01": {
+      "considered_sec": 658.0068750000014,
+      "cosine": 0.554915726184845,
+      "matched_sec": 564.6037499999982,
+      "natural_speech_sec": 672.4012500000006,
+      "turns_scored": 323
+    },
+    "SPEAKER_02": {
+      "considered_sec": 324.9449999999992,
+      "cosine": 0.4040500223636627,
+      "matched_sec": 111.39187499999903,
+      "natural_speech_sec": 343.3556249999958,
+      "turns_scored": 161
+    },
+    "SPEAKER_03": {
+      "considered_sec": 123.74437499999911,
+      "cosine": 0.37775149941444397,
+      "matched_sec": 26.358750000000157,
+      "natural_speech_sec": 130.93312499999766,
+      "turns_scored": 81
+    },
+    "SPEAKER_04": {
+      "considered_sec": 196.91437500000274,
+      "cosine": 0.21763409674167633,
+      "matched_sec": 21.51562499999966,
+      "natural_speech_sec": 211.27500000000165,
+      "turns_scored": 76
+    },
+    "SPEAKER_05": {
+      "considered_sec": 229.87124999999327,
+      "cosine": 0.29481232166290283,
+      "matched_sec": 12.740624999999227,
+      "natural_speech_sec": 246.02062499999312,
+      "turns_scored": 154
+    },
+    "SPEAKER_06": {
+      "considered_sec": 227.74500000000162,
+      "cosine": 0.391000360250473,
+      "matched_sec": 34.779374999999845,
+      "natural_speech_sec": 252.1125000000001,
+      "turns_scored": 149
+    }
+  },
+  "chosen": {
+    "current": "SPEAKER_01",
+    "matched_seconds": "SPEAKER_01",
+    "max_cosine": "SPEAKER_01",
+    "weighted": "SPEAKER_01"
+  },
+  "gaps": {
+    "SPEAKER_01": 0.5294077569011097
+  },
+  "key": {
+    "cosine_band": 0.1,
+    "enrollment_turns": "27513bbdfe7b22fc98f11bf98c0cc8bb3ce9a30450286f70aaea5906242941ac",
+    "match_threshold": 0.31,
+    "min_turn_sec": 0.5,
+    "model": "C:\\Users\\ac9t5\\.cache\\modelscope\\hub\\models\\iic\\speech_campplus_sv_zh-cn_16k-common",
+    "prediction": "cf6d6736f4b43d7f9f1363b2d2fd8370ed77b8fd2b002c42f592701238e05adc",
+    "turns": "27513bbdfe7b22fc98f11bf98c0cc8bb3ce9a30450286f70aaea5906242941ac",
+    "version": 1
+  },
+  "previous_gap": 0.5294077569011097,
+  "previous_speaker": "SPEAKER_01",
+  "reused_gap": true
+}

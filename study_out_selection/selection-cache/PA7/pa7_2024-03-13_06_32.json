@@ -1,0 +1,63 @@
+{
+  "candidates": {
+    "SPEAKER_00": {
+      "considered_sec": 323.8818750000021,
+      "cosine": 0.3790189027786255,
+      "matched_sec": 109.48500000000104,
+      "natural_speech_sec": 337.68562500000803,
+      "turns_scored": 145
+    },
+    "SPEAKER_01": {
+      "considered_sec": 99.08999999999979,
+      "cosine": 0.6434345245361328,
+      "matched_sec": 83.54812500000064,
+      "natural_speech_sec": 108.13499999999777,
+      "turns_scored": 51
+    },
+    "SPEAKER_02": {
+      "considered_sec": 523.8168750000029,
+      "cosine": 0.3808823227882385,
+      "matched_sec": 117.63562499999938,
+      "natural_speech_sec": 567.5737500000009,
+      "turns_scored": 251
+    },
+    "SPEAKER_03": {
+      "considered_sec": 450.5456249999992,
+      "cosine": 0.4026118218898773,
+      "matched_sec": 154.96312500000022,
+      "natural_speech_sec": 474.0187499999994,
+      "turns_scored": 150
+    },
+    "SPEAKER_04": {
+      "considered_sec": 155.06437499999953,
+      "cosine": 0.6296371221542358,
+      "matched_sec": 94.88812500000034,
+      "natural_speech_sec": 178.43625000000185,
+      "turns_scored": 105
+    }
+  },
+  "chosen": {
+    "current": "SPEAKER_04",
+    "matched_seconds": "SPEAKER_03",
+    "max_cosine": "SPEAKER_01",
+    "weighted": "SPEAKER_01"
+  },
+  "gaps": {
+    "SPEAKER_01": 0.8139125861191809,
+    "SPEAKER_03": 0.9764922273644239,
+    "SPEAKER_04": 0.8400004553446995
+  },
+  "key": {
+    "cosine_band": 0.1,
+    "enrollment_turns": "aaf2b371a6df1d772bb919dcb15ab380d3cd323b9626962880f90988ef959cde",
+    "match_threshold": 0.31,
+    "min_turn_sec": 0.5,
+    "model": "C:\\Users\\ac9t5\\.cache\\modelscope\\hub\\models\\iic\\speech_campplus_sv_zh-cn_16k-common",
+    "prediction": "895ae6a60f3f14ff755fa1ef72a8f9ec721a252f647ca60d14c6640408b502d5",
+    "turns": "aaf2b371a6df1d772bb919dcb15ab380d3cd323b9626962880f90988ef959cde",
+    "version": 1
+  },
+  "previous_gap": 0.8400004553446995,
+  "previous_speaker": "SPEAKER_04",
+  "reused_gap": false
+}

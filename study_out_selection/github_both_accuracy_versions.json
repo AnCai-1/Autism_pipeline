@@ -1,0 +1,34 @@
+﻿{
+  "repository": "AnCai-1/Autism_pipeline",
+  "branch": "selection-results-720c81f",
+  "results_commit": "72d29b2d1eab1caec7d406bced167dfcff4062d5",
+  "verified_utc": "2026-12-15 19:50:55 UTC",
+  "versions": {
+    "workbook": {
+      "local": "study_out_selection",
+      "dir": "study_out_selection",
+      "source": "f76cd53df65db60e6b78b7644557b2a4178b2a82"
+    },
+    "labels": {
+      "local": "study_out_selection_before_without_accuracy",
+      "dir": "study_out_selection_label_accuracy",
+      "source": "1726c114fcdbb33a46c1d4ac960615553e11cf52"
+    }
+  },
+  "verified_github_blobs": {
+    "study_out_selection/README.md": "ea9d06466408189aef6e103f71f51c882190e611",
+    "study_out_selection/overall.csv": "a6bcd5e92fedd650c8219efb59fa46d0b92c80ca",
+    "study_out_selection/per_participant.csv": "771e6b4edc417ac69d92771dc79b6968f20e4ce0",
+    "study_out_selection/speaker_changes.csv": "c012804cc3d52761e1b7fce542a4667187113a69",
+    "study_out_selection/thresholds.csv": "658d86ea8b271539c80d276e7b70747f00365341",
+    "study_out_selection/report.html": "0d90f8d4ba7d4c5bd2ce68a6c78ba2f40eb19f65",
+    "study_out_selection/selection_report.pdf": "24639b994c5638314eb83cba056375be8ee23237",
+    "study_out_selection_label_accuracy/README.md": "0bfb98377ed9b008febe60ae61bc4e4cc7ad86b0",
+    "study_out_selection_label_accuracy/overall.csv": "7d02701297c4c422a0106e13a57f03e7dc761e93",
+    "study_out_selection_label_accuracy/per_participant.csv": "da4801e430e865304a60c073ee51700eb661ac7a",
+    "study_out_selection_label_accuracy/speaker_changes.csv": "4b52207bcc17e364c710a9b107181c4dda596de5",
+    "study_out_selection_label_accuracy/thresholds.csv": "658d86ea8b271539c80d276e7b70747f00365341",
+    "study_out_selection_label_accuracy/report.html": "ba16d342d6ec43b452da7912ffb46b5a4bb67d0d",
+    "study_out_selection_label_accuracy/selection_report.pdf": "3f6c4aad44b14da354211a2dc26422f54a08b599"
+  }
+}

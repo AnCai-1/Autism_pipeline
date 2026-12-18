@@ -1,0 +1,22 @@
+{
+  "participants": [
+    "PA1",
+    "PA3",
+    "PA6",
+    "PA9"
+  ],
+  "source_commit": "934da8ade99153a2f103afbc5327a63600d8c693",
+  "source_hashes": {
+    "previous/decisions.json": "54be674ea7236a4826850e1857d9684d7c8d8e80997b68af2b36f4374a6ab196",
+    "decisions.json": "508f3f4850b238440f8c3a28a37a4f7349a18e93b7ace44102464b732b3a9ee1",
+    "recordings.csv": "199034844ccfaaabd0de71d668b9338f8fde1ae5d81a80ff145df03655cb4c8e",
+    "previous/recordings.csv": "d7f7b5f493d85c493f58db83740d3865f69afb0978b95978484900fbf12b4e43",
+    "thresholds.csv": "dc2a76a88aa54d95f3ff20ef518106b9e4b7738764633b6701417b63f74dec03"
+  },
+  "subset_hashes": {
+    "decisions.json": "747b482010ccefe46485eba6e17543fde62e7bc29321479c9bb36e81f0e1ba66",
+    "recordings.csv": "3059c68e1a019eb1c0a2359e69112cad9a011efba78586127ada7b4dcb796efb",
+    "previous\\decisions.json": "284b0c652826832100f7cdc682a2a2da2068f3b766067eb234fa8cd725aa2e91",
+    "previous\\recordings.csv": "947a77d4640b72c2ca1b1e6c42143861ade86ec4eb299265fb892a20b73a52b9"
+  }
+}

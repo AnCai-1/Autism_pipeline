@@ -1,0 +1,126 @@
+{
+  "key": {
+    "enrollment_turns": "d67138f16f365b2b73676d8e5f2bbd9eb217b573b7969b081ec1d4bb1ebfdddd",
+    "max_sec": 5.0,
+    "min_sec": 1.5,
+    "min_vad": 0.8,
+    "model": "C:\\Users\\ac9t5\\.cache\\modelscope\\hub\\models\\iic\\speech_campplus_sv_zh-cn_16k-common",
+    "prediction": "b9d67c94738348a1410931a3611cdb435f1778bd5a9d11edce20ad99189a629a",
+    "turns": "3734842ee2e76989e7f312af770ac1a05945d1c3b0cf786f834b24fa59a23de4",
+    "version": 1
+  },
+  "scores": [
+    {
+      "cosine": 0.17731016874313354,
+      "end": 91.94909375,
+      "speaker": "SPEAKER_01",
+      "start": 89.13096875000001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.20022040605545044,
+      "end": 94.76721875000001,
+      "speaker": "SPEAKER_01",
+      "start": 91.94909375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.30110660195350647,
+      "end": 206.96909375,
+      "speaker": "SPEAKER_00",
+      "start": 205.31534375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.21625949442386627,
+      "end": 214.77378125,
+      "speaker": "SPEAKER_01",
+      "start": 211.96409375000002,
+      "vad_support": 0.8021465910354822
+    },
+    {
+      "cosine": 0.2668955326080322,
+      "end": 587.66909375,
+      "speaker": "SPEAKER_01",
+      "start": 583.87221875,
+      "vad_support": 0.9133251028806364
+    },
+    {
+      "cosine": 0.22444367408752441,
+      "end": 590.79096875,
+      "speaker": "SPEAKER_01",
+      "start": 588.1415937500001,
+      "vad_support": 0.9741802311866181
+    },
+    {
+      "cosine": 0.22579218447208405,
+      "end": 593.44034375,
+      "speaker": "SPEAKER_01",
+      "start": 590.79096875,
+      "vad_support": 0.860214673272011
+    },
+    {
+      "cosine": 0.11516356468200684,
+      "end": 596.83221875,
+      "speaker": "SPEAKER_01",
+      "start": 594.38534375,
+      "vad_support": 0.8704980842911535
+    },
+    {
+      "cosine": 0.2814769446849823,
+      "end": 600.91596875,
+      "speaker": "SPEAKER_00",
+      "start": 597.77721875,
+      "vad_support": 0.8993329350855815
+    },
+    {
+      "cosine": 0.22396521270275116,
+      "end": 604.57784375,
+      "speaker": "SPEAKER_01",
+      "start": 602.41784375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.20532089471817017,
+      "end": 609.04971875,
+      "speaker": "SPEAKER_01",
+      "start": 605.13471875,
+      "vad_support": 0.9195402298850718
+    },
+    {
+      "cosine": 0.2609153687953949,
+      "end": 617.9934687500001,
+      "speaker": "SPEAKER_01",
+      "start": 613.53846875,
+      "vad_support": 0.8806888327721574
+    },
+    {
+      "cosine": 0.5872451066970825,
+      "end": 645.18753125,
+      "speaker": "SPEAKER_00",
+      "start": 641.2978437500001,
+      "vad_support": 0.9737366433679067
+    },
+    {
+      "cosine": 0.1890176683664322,
+      "end": 649.0772187499999,
+      "speaker": "SPEAKER_00",
+      "start": 645.18753125,
+      "vad_support": 0.8541736964730295
+    },
+    {
+      "cosine": 0.2276490330696106,
+      "end": 845.01284375,
+      "speaker": "SPEAKER_01",
+      "start": 843.15659375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.1711186021566391,
+      "end": 909.13784375,
+      "speaker": "SPEAKER_01",
+      "start": 905.37471875,
+      "vad_support": 0.8338398937054073
+    }
+  ]
+}

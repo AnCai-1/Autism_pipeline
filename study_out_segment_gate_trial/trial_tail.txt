@@ -1,0 +1,129 @@
+﻿
+    by_id = {key(r): r for r in scores}
+    require(len(scores) == len(by_id) == len(pool) and set(by_id) == set(map(key, pool)),
+            "Baseline scores do not match the frozen inventory")
+    evaluated = []
+    for r in pool:
+        s = by_id[key(r)]
+        require(math.isclose(float(s["target_seconds"]), r["predicted_seconds"], abs_tol=1e-6),
+                "Predicted duration changed")
+        for t in (90, 80, 60):
+            require(s[f"keep_{t}"] == str(keep(r, "timeline", t)), "Changed evaluation mask")
+        def number(field):
+            value = s[field]
+            if not value:
+                return None
+            value = float(value)
+            require(math.isfinite(value), "Non-finite score")
+            return value
+        a, e, f1 = (number(k) for k in ("duration_accuracy_pct", "abs_error_sec", "f1"))
+        require((a is None) == (e is None), "Duration and MAE coverage differ")
+        require(a is None or (0 <= a <= 100 and e >= 0), "Invalid duration metric")
+        require(f1 is None or 0 <= f1 <= 1.0000001, "Invalid F1")
+        evaluated.append(dict(**r, duration_accuracy_pct=a, abs_error_sec=e, f1=f1,
+                              below_80=None if a is None else a < 80))
+    return evaluated
+
+
+def average(rows, name):
+    values = [x[name] for x in rows if x[name] is not None]
+    return mean(values) if values else None
+
+
+def percent(x, den):
+    return 100 * x / den if den else None
+
+
+def summarize(rows, participant, method, t):
+    def kept(r):
+        return t == 100 or keep(r, method, t)
+    retained = [r for r in rows if kept(r)]
+    flagged = [r for r in rows if not kept(r)]
+    failures = sum(r["below_80"] is True for r in rows)
+    reliable = sum(r["below_80"] is False for r in rows)
+    caught = sum(r["below_80"] is True for r in flagged)
+    false_flags = sum(r["below_80"] is False for r in flagged)
+    unknown = sum(r["below_80"] is None for r in flagged)
+    gained = [r for r in rows if t != 100 and keep(r, "timeline", t) and not kept(r)]
+    lost = [r for r in rows if t != 100 and not keep(r, "timeline", t) and kept(r)]
+    extra_hits = sum(r["below_80"] is True for r in gained)
+    lost_hits = sum(r["below_80"] is True for r in lost)
+    require(len(flagged) == caught + false_flags + unknown, "Flag accounting error")
+    return dict(
+        participant=participant, method=method, retention_target=t, total=len(rows),
+        retained=len(retained), flagged=len(flagged),
+        duration_scored=sum(r["below_80"] is not None for r in retained),
+        timing_scored=sum(r["f1"] is not None for r in retained),
+        unscored_retained=sum(r["below_80"] is None for r in retained),
+        mean_duration_accuracy_pct=average(retained, "duration_accuracy_pct"),
+        mae_seconds=average(retained, "abs_error_sec"), mean_f1=average(retained, "f1"),
+        below_80_total=failures, below_80_caught=caught, below_80_missed=failures-caught,
+        at_least_80_flagged=false_flags, unscored_flagged=unknown,
+        precision_pct=percent(caught, caught+false_flags), recall_pct=percent(caught, failures),
+        reliable_retained=reliable-false_flags, reliable_retention_pct=percent(reliable-false_flags, reliable),
+        newly_flagged_vs_timeline=len(gained), newly_retained_vs_timeline=len(lost),
+        extra_failures_caught=extra_hits, lost_failures_caught=lost_hits,
+        net_catches_vs_timeline=extra_hits-lost_hits)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--study", "--source", type=Path, default=Path("study_out_segments"))
+    parser.add_argument("--out", type=Path, default=Path("study_out_segment_gate_trial"))
+    args = parser.parse_args()
+    study, out = args.study, args.out
+    if not (study / "segment_decisions.json").is_file():
+        restored = Path("study_intermediates/restored") / study.name
+        if (restored / "segment_decisions.json").is_file():
+            study = restored
+        else:
+            parser.error("Missing segment decisions. For the cloud snapshot run python3 study_intermediates/restore.py first.")
+    require(study.resolve() != out.resolve(), "Use a separate trial output folder")
+    out.mkdir(exist_ok=True, parents=True)
+    decision_file = study / "segment_decisions.json"
+    study_data = json.loads(decision_file.read_text(encoding="utf-8-sig"))
+    pool = rank_inputs(study_data)
+    for row in pool:
+        for method in METHODS:
+            for t in BUDGETS:
+                row[f"{method}_keep_{t}"] = keep(row, method, t)
+    ranks = out / "gate_rankings.csv"
+    save(ranks, pool)
+    def digest(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    counts = {str(t): math.ceil(t*220/100) for t in BUDGETS}
+    for method in METHODS:
+        for t in BUDGETS:
+            require(sum(keep(r, method, t) for r in pool) == counts[str(t)], "Incorrect budget")
+    audit = dict(source=SOURCE, segment_decisions_sha256=digest(decision_file),
+                 rankings_sha256=digest(ranks), methods=list(METHODS), budgets=counts,
+                 recordings=len(pool), rankable=sum(r["original_rank"] is not None for r in pool),
+                 participants=len({r["participant"] for r in pool}))
+    (out / "gate_freeze.json").write_text(json.dumps(audit, indent=2)+"\n", encoding="utf-8")
+    print("Frozen five label-free rankings and 20 masks for", len(pool), "recordings.", flush=True)
+    scored = evaluate(pool, study / "evaluated_recordings.csv")
+    require(digest(ranks) == audit["rankings_sha256"], "Rankings changed during evaluation")
+    pas = sorted({r["participant"] for r in scored}, key=lambda pa: int(pa[2:]))
+    overall, parts = [], []
+    for pa in ["All", *pas]:
+        subset = [r for r in scored if pa == "All" or pa == r["participant"]]
+        target = overall if pa == "All" else parts
+        target.append(summarize(subset, pa, "ungated", 100))
+        for t in BUDGETS:
+            for m in METHODS:
+                target.append(summarize(subset, pa, m, t))
+    baseline = overall[0]
+    require((baseline["duration_scored"],baseline["timing_scored"],baseline["below_80_total"]) ==
+            (220,179,65), "Unexpected baseline or scoring coverage")
+    save(out / "gate_summary.csv", overall)
+    save(out / "per_participant.csv", parts)
+    save(out / "gate_evaluated.csv", scored)
+    print("Target  Method               Kept  Caught  Missed   Good flags  Accuracy   MAE (s)    F1")
+    for r in overall:
+        print(f"{r['retention_target']:>4}%   {r['method']:<20} {r['retained']:>4} "
+              f"{r['below_80_caught']:>7} {r['below_80_missed']:>7} {r['at_least_80_flagged']:>12} "
+              f"{r['mean_duration_accuracy_pct']:>8.2f}% {r['mae_seconds']:>8.2f} {r['mean_f1']:>7.4f}")
+
+
+if __name__ == "__main__":
+    main()

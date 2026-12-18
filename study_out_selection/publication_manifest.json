@@ -1,0 +1,37 @@
+{
+  "README.md": {
+    "bytes": 10170,
+    "sha256": "fa4bd17a0704cc5acd375bbf73015afb0121ea4c266f6138f8707345ede2ba4c",
+    "git_sha": "67c85c2d96893b79781261ce38bca92e5a7f87be"
+  },
+  "overall.csv": {
+    "bytes": 7516,
+    "sha256": "76bf294bab6ec3beda7584a857f65c8265110bab41ee0ae496ec1bb8f6c71412",
+    "git_sha": "a6bcd5e92fedd650c8219efb59fa46d0b92c80ca"
+  },
+  "per_participant.csv": {
+    "bytes": 64220,
+    "sha256": "72dfc5ac4c52cabfa88699e92faf3d9f34a75e256ddb27ae8cf90bbb8ca43788",
+    "git_sha": "771e6b4edc417ac69d92771dc79b6968f20e4ce0"
+  },
+  "report.html": {
+    "bytes": 157669,
+    "sha256": "af5692e4929f0c3365ea6af1f035c756a3551621e7ca65154bad6ea21f99c87f",
+    "git_sha": "0d90f8d4ba7d4c5bd2ce68a6c78ba2f40eb19f65"
+  },
+  "selection_report.pdf": {
+    "bytes": 219413,
+    "sha256": "5b7118e3ef16001c76a8024941e795a2418c711fa2f9f6faaf3b3f8945256d4f",
+    "git_sha": "24639b994c5638314eb83cba056375be8ee23237"
+  },
+  "speaker_changes.csv": {
+    "bytes": 4275,
+    "sha256": "1df366a262c8952ab3b75852f45b428207668920862cdca46c2b9c812a1d44f7",
+    "git_sha": "c012804cc3d52761e1b7fce542a4667187113a69"
+  },
+  "thresholds.csv": {
+    "bytes": 1890,
+    "sha256": "9f46b7b4a9f2397bace57960126a9ea2273ae74f0133d48cd0868d062778a8e8",
+    "git_sha": "658d86ea8b271539c80d276e7b70747f00365341"
+  }
+}

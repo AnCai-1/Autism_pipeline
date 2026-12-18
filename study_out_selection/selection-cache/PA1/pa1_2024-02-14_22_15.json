@@ -1,0 +1,33 @@
+{
+  "candidates": {
+    "SPEAKER_01": {
+      "considered_sec": 150.795,
+      "cosine": 0.6382286548614502,
+      "matched_sec": 135.38812500000006,
+      "natural_speech_sec": 157.79812499999977,
+      "turns_scored": 63
+    }
+  },
+  "chosen": {
+    "current": "SPEAKER_01",
+    "matched_seconds": "SPEAKER_01",
+    "max_cosine": "SPEAKER_01",
+    "weighted": "SPEAKER_01"
+  },
+  "gaps": {
+    "SPEAKER_01": 0.34107898937328907
+  },
+  "key": {
+    "cosine_band": 0.1,
+    "enrollment_turns": "2355fffc72297fa37eb6995efb2a4eaae09efe2236b92877524f827de96d0c8f",
+    "match_threshold": 0.31,
+    "min_turn_sec": 0.5,
+    "model": "C:\\Users\\ac9t5\\.cache\\modelscope\\hub\\models\\iic\\speech_campplus_sv_zh-cn_16k-common",
+    "prediction": "2914114387dbc2290e1c1695d6f02c7d168182ee240c39c925eb57935deeb6b4",
+    "turns": "c150dec5aa13ffd2610f1d058aebd32262ffb124276f074760f63f09dad1d1e9",
+    "version": 1
+  },
+  "previous_gap": 0.34107898937328907,
+  "previous_speaker": "SPEAKER_01",
+  "reused_gap": true
+}

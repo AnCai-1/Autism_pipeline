@@ -1,0 +1,76 @@
+{
+  "candidates": {
+    "SPEAKER_00": {
+      "considered_sec": 16.469999999999345,
+      "cosine": 0.16924619674682617,
+      "matched_sec": 0.0,
+      "natural_speech_sec": 17.043750000000045,
+      "turns_scored": 4
+    },
+    "SPEAKER_01": {
+      "considered_sec": 31.421249999999873,
+      "cosine": 0.4065456688404083,
+      "matched_sec": 8.774999999999636,
+      "natural_speech_sec": 34.72874999999982,
+      "turns_scored": 20
+    },
+    "SPEAKER_02": {
+      "considered_sec": 636.5250000000144,
+      "cosine": 0.6719311475753784,
+      "matched_sec": 548.6568750000131,
+      "natural_speech_sec": 661.5337500000112,
+      "turns_scored": 326
+    },
+    "SPEAKER_03": {
+      "considered_sec": 57.72937499999557,
+      "cosine": 0.8083297610282898,
+      "matched_sec": 47.41874999999641,
+      "natural_speech_sec": 64.36125000000027,
+      "turns_scored": 35
+    },
+    "SPEAKER_04": {
+      "considered_sec": 266.7599999999967,
+      "cosine": 0.26457497477531433,
+      "matched_sec": 20.469374999997854,
+      "natural_speech_sec": 290.9249999999913,
+      "turns_scored": 178
+    },
+    "SPEAKER_05": {
+      "considered_sec": 152.49937499999578,
+      "cosine": 0.32999494671821594,
+      "matched_sec": 8.960624999999254,
+      "natural_speech_sec": 165.4256249999944,
+      "turns_scored": 93
+    },
+    "SPEAKER_06": {
+      "considered_sec": 193.89375000000416,
+      "cosine": 0.3881838321685791,
+      "matched_sec": 49.055625000000305,
+      "natural_speech_sec": 222.0412500000039,
+      "turns_scored": 124
+    }
+  },
+  "chosen": {
+    "current": "SPEAKER_03",
+    "matched_seconds": "SPEAKER_02",
+    "max_cosine": "SPEAKER_03",
+    "weighted": "SPEAKER_03"
+  },
+  "gaps": {
+    "SPEAKER_02": 0.8140764738004643,
+    "SPEAKER_03": 0.9334626436781649
+  },
+  "key": {
+    "cosine_band": 0.1,
+    "enrollment_turns": "2c3348f24272e00e02ee8aa41a73b42fc1b425a0b4f773dfce389f63f41b6d4d",
+    "match_threshold": 0.31,
+    "min_turn_sec": 0.5,
+    "model": "C:\\Users\\ac9t5\\.cache\\modelscope\\hub\\models\\iic\\speech_campplus_sv_zh-cn_16k-common",
+    "prediction": "5b8dde535bb0064d685c7663710d79b230f65a5504f564c88c88fa94861f62ba",
+    "turns": "7e68f280d3ce34bf53317003e96227a21c337859d0b5891f31e9865a50cbda3d",
+    "version": 1
+  },
+  "previous_gap": 0.9334626436781649,
+  "previous_speaker": "SPEAKER_03",
+  "reused_gap": false
+}

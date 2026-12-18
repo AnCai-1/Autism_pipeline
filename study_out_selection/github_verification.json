@@ -1,0 +1,20 @@
+﻿{
+  "repository": "AnCai-1/Autism_pipeline",
+  "branch": "selection-results-720c81f",
+  "source_commit": "720c81fad35bf05e51f3d9b854b4e978b4f3c8a6",
+  "previous_results_commit": "1726c114fcdbb33a46c1d4ac960615553e11cf52",
+  "results_commit": "f76cd53df65db60e6b78b7644557b2a4178b2a82",
+  "github_url": "https://github.com/AnCai-1/Autism_pipeline/tree/selection-results-720c81f/study_out_selection",
+  "branch_matches_commit": true,
+  "local_and_remote_file_hashes_match": {
+    "README.md": true,
+    "overall.csv": true,
+    "per_participant.csv": true,
+    "speaker_changes.csv": true,
+    "thresholds.csv": true,
+    "report.html": true,
+    "selection_report.pdf": true
+  },
+  "accuracy_source": "comparison!without_accuracy",
+  "verified_utc": "2026-12-15 19:08:09 UTC"
+}

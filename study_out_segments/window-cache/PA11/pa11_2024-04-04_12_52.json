@@ -1,0 +1,49 @@
+{
+  "key": {
+    "enrollment_turns": "f10ae457a3eaf7f58d6d66d26376139535d1b7a16fe3c770dec0a04b81301232",
+    "max_sec": 5.0,
+    "min_sec": 1.5,
+    "min_vad": 0.8,
+    "model": "C:\\Users\\ac9t5\\.cache\\modelscope\\hub\\models\\iic\\speech_campplus_sv_zh-cn_16k-common",
+    "prediction": "e8ef4443341eb7afc9296445a87d3c311badf5cf8c974cb376d764608a61339a",
+    "turns": "b1d8f33aeb941a241212532808e5ace40dd5cca6756a2d79633ea4999acb4f52",
+    "version": 1
+  },
+  "scores": [
+    {
+      "cosine": 0.48883944749832153,
+      "end": 48.377843750000004,
+      "speaker": "SPEAKER_00",
+      "start": 46.82534375,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.599078893661499,
+      "end": 59.532218750000006,
+      "speaker": "SPEAKER_00",
+      "start": 54.773468750000006,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.5372937917709351,
+      "end": 64.00409375000001,
+      "speaker": "SPEAKER_00",
+      "start": 61.62471875000001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.3254639208316803,
+      "end": 80.42346875,
+      "speaker": "SPEAKER_00",
+      "start": 78.36471875000001,
+      "vad_support": 1.0
+    },
+    {
+      "cosine": 0.6766546964645386,
+      "end": 85.57034375,
+      "speaker": "SPEAKER_00",
+      "start": 83.15721875,
+      "vad_support": 1.0
+    }
+  ]
+}
